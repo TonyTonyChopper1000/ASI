@@ -8,6 +8,8 @@ precision highp float;
 in vec2 p; out vec4 color;
 /* spin: turns so far. busy: 0 at rest, 1 while thinking. level: the last word, fading. */
 uniform float time, spin, busy, level, wake;
+/* Where the pointer is, -1 to 1. She leans towards it. */
+uniform float leanX, leanY;
 
 vec4 perm(vec4 x){ return mod((x*34.+1.)*x, 289.); }
 float noise(vec3 v){
@@ -30,7 +32,7 @@ float noise(vec3 v){
 }
 mat2 turn(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 /* Where the fold crosses the sphere at each height: an S that breathes. */
-float bend(float y, float t){ return -.34 - .27*sin(y*2.7 + .55 + .35*sin(t*.9)) + .07*sin(y*5.2 - t*1.4) + .1*busy*sin(y*4. + t*3.); }
+float bend(float y, float t){ return -.26 + .13*sin(t*.8) - .27*sin(y*2.7 + .55 + .8*sin(t*.9)) + .07*sin(y*5.2 - t*1.4) + .1*busy*sin(y*4. + t*3.); }
 vec3 skin(float a, float t){
   vec3 blue = vec3(.03,.22,1.), violet = vec3(.56,.27,1.), cyan = vec3(.13,.66,1.);
   vec3 c = mix(blue, violet, smoothstep(-.35, .45, sin(a*2. + .9 + .5*sin(t*.6))));
@@ -38,27 +40,36 @@ vec3 skin(float a, float t){
 }
 
 void main(){
-  float t = time*.5, stir = 1. + busy*.9;
-  float r = length(p); vec2 dir = p/max(r, 1e-4);
-  vec2 spun = turn(-spin)*dir;
+  float t = time*.5, stir = 1.25 + busy*.75 + level*.6;
+  /* She breathes, and drifts a little like something afloat. */
+  float breath = 1. + .022*sin(time*1.25) + .010*sin(time*2.1 + 1.);
+  vec2 at = (p - .022*vec2(sin(time*.63), cos(time*.81)) - .03*vec2(leanX, leanY))/breath;
+  float r = length(at); vec2 dir = at/max(r, 1e-4);
+  if (r > .97) { color = vec4(0.); return; }
+  /* The shell turns against the sphere, so the two never look like one still picture. */
+  vec2 spun = turn(-spin)*dir, shell = turn(spin*.7 + time*.1)*dir;
   float inner = .565 + .02*stir*noise(vec3(spun*1.5, t*.7)) + level*.03;
-  float outer = .66 + .04*stir*noise(vec3(spun*1.35, t*.6 + 4.)) + .004*noise(vec3(spun*3., t*.8 + 8.)) + level*.05;
+  float outer = .66 + .04*stir*noise(vec3(shell*1.35, t*.6 + 4.)) + .004*noise(vec3(shell*3., t*.8 + 8.)) + level*.05;
   vec3 c = vec3(0.);
 
   /* Silver shell: a thin bright edge, smoky facets, black between them. */
   float across = clamp((r - inner)/(outer - inner), 0., 1.);
-  float facet = noise(vec3(spun*1.45, t*.5 + 20.)), shade = noise(vec3(spun*2.2 + across*.35, t*.55 + 33.));
+  float facet = noise(vec3(shell*1.45, t*.5 + 20.)), shade = noise(vec3(shell*2.2 + across*.35, t*.55 + 33.));
   float line = smoothstep(.024, .0, outer - r)*(.18 + .95*smoothstep(-.25, .6, facet));
   float smoke = smoothstep(-.05, .8, shade)*(.38 + .5*across) + .95*pow(smoothstep(.05, .75, facet), 1.5)*smoothstep(-.1, .9, across);
   c += vec3(.93,.94,.97)*(line + smoke*.72)*step(inner, r);
 
   /* Sphere. */
-  vec2 q = turn(-spin)*p/inner; float d = length(q);
+  vec2 q = turn(-spin)*at/inner; float d = length(q);
   float a = atan(q.y, q.x);
-  vec2 flow = q + .12*stir*vec2(noise(vec3(q*1.3, t)), noise(vec3(q*1.3 + 9., t)));
+  vec2 flow = q + .15*stir*vec2(noise(vec3(q*1.3, t)), noise(vec3(q*1.3 + 9., t)));
   float reach = .3 + .15*noise(vec3(spun*1.1, t*.6 + 50.)) + .08*busy + level*.1;
   float rim = smoothstep(1. - reach*1.55, 1.02, d);
-  vec3 s = skin(a, t)*pow(rim, 1.45)*1.25;
+  /* Colour runs round the rim, with two glints chasing each other through it. */
+  float tide = a + time*.42;
+  vec3 s = skin(tide, t)*pow(rim, 1.45)*1.25;
+  float glint = pow(.5 + .5*cos(a - time*.95), 24.) + .6*pow(.5 + .5*cos(a + time*.6 + 2.), 40.);
+  s += vec3(.6,.82,1.)*glint*pow(rim, 3.)*.75;
 
   float x = flow.x - bend(flow.y, t), side = step(0., x);
   float run = smoothstep(1.02, .72, abs(flow.y));
@@ -66,7 +77,7 @@ void main(){
   float veil = exp(-max(x, 0.)*4.6)*side;
   float low = smoothstep(.1, -.55, flow.y), foot = smoothstep(-.35, -.85, flow.y);
   /* Left of the fold the skin is seen through more glass, so it is fuller. */
-  s += skin(a, t)*(1. - side)*.42*smoothstep(.25, .9, d)*smoothstep(-.7, 0., x);
+  s += skin(tide, t)*(1. - side)*.42*smoothstep(.25, .9, d)*smoothstep(-.7, 0., x);
   s = mix(s, vec3(.5,.66,.98)*.66, veil*(1. - low)*.8);
   s = mix(s, vec3(1.,.36,.44), exp(-pow((x - .13)*7.5, 2.) - pow((flow.y + .4)*4.4, 2.))*.92);
   s += vec3(.55,.08,.12)*exp(-pow((x + .17)*8., 2.) - pow((flow.y + .42)*6., 2.))*.5;
