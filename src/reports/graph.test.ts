@@ -10,5 +10,5 @@ it('links only nodes that exist, always left to right', () => {
 })
 
 it('follows one need to its own answer and not to the others', () => {
-  expect([...connected('need-1', edges)].sort()).toEqual(['answer-1', 'investor', 'need-1', 'place', 'policy', 'signal'])
+  expect([...connected('need-1', edges)].sort()).toEqual(['answer-1', 'investor', 'need-1', 'place', 'proposal', 'signal'])
 })

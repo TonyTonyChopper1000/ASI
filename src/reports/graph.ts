@@ -10,7 +10,7 @@ export interface Node {
 }
 export type Edge = [from: string, to: string]
 
-export const COLUMNS = ['Signal', 'Investor', 'Needs', 'Andhra Pradesh has', 'So propose']
+export const COLUMNS = ['Signal', 'Investor', 'Needs', 'You have', 'So propose']
 
 /** The chain of reasoning from a piece of news to a proposal, read left to right. */
 export function buildGraph(sector: Sector, investor: Investor, signal?: Signal): { nodes: Node[]; edges: Edge[] } {
@@ -24,11 +24,11 @@ export function buildGraph(sector: Sector, investor: Investor, signal?: Signal):
       { id: `answer-${i}`, column: 3, y: spread(i, matches.length), text: m.answer },
     ]),
     { id: 'place', column: 4, y: 0.3, text: sector.place },
-    { id: 'policy', column: 4, y: 0.7, text: sector.policy },
+    { id: 'proposal', column: 4, y: 0.7, text: sector.proposal },
   ]
   const edges: Edge[] = [
     ['signal', 'investor'],
-    ...matches.flatMap((_, i): Edge[] => [['investor', `need-${i}`], [`need-${i}`, `answer-${i}`], [`answer-${i}`, 'place'], [`answer-${i}`, 'policy']]),
+    ...matches.flatMap((_, i): Edge[] => [['investor', `need-${i}`], [`need-${i}`, `answer-${i}`], [`answer-${i}`, 'place'], [`answer-${i}`, 'proposal']]),
   ]
   return { nodes, edges }
 }

@@ -1,4 +1,4 @@
-import { useSectors, useSignals } from '@/data'
+import { useInvestorNews, useSectors } from '@/data'
 import { investorLabel } from '@/domain/investor'
 import { useFriday, useInvestor } from '@/friday/store'
 import { Block } from './Block'
@@ -8,7 +8,7 @@ const SHOWN = 8
 /** An order of approach. Position carries the ranking, so the page reads as a list of calls to make. */
 export default function InvestorsReport() {
   const sectors = useSectors()
-  const signals = useSignals()
+  const signals = useInvestorNews()
   const { sectorId, setInvestor, ask } = useFriday()
   const chosen = useInvestor()
   const ranked = sectors

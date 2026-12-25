@@ -7,7 +7,7 @@ export function Stalled({ sectorId, limit }: { sectorId: string | null; limit?: 
     <ul className="list">
       {rows.map((s) => (
         <li key={s.id}>
-          <span><b>{s.investor}</b>{s.blocker}. With {s.owner}.</span>
+          <span><b>{s.investor}</b>{s.blocker}. Waiting on {s.owner}.</span>
           <span className="days"><b>{s.daysStuck}</b> days</span>
         </li>
       ))}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { publicFigures } from '@/data/sample/figures'
+import { portfolio } from '@/data/sample/figures'
 import { sectors } from '@/data/sample/sectors'
 import { signals } from '@/data/sample/signals'
 import { briefText } from './briefing'
@@ -9,8 +9,8 @@ import { seenLabel } from './signal'
 
 describe('groundedValueAt', () => {
   it('starts at today and ends at everything promised', () => {
-    expect(groundedValueAt(publicFigures.grounded, publicFigures)).toBeCloseTo(7.3)
-    expect(groundedValueAt(publicFigures.proposals, publicFigures)).toBeCloseTo(22.6)
+    expect(groundedValueAt(portfolio.grounded, portfolio)).toBeCloseTo(portfolio.groundedValue)
+    expect(groundedValueAt(portfolio.proposals, portfolio)).toBeCloseTo(portfolio.promisedValue)
   })
 })
 

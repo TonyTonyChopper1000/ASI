@@ -42,13 +42,13 @@ export function compose({ report, sectorId, investorId }: Understood, known: Kno
     case 'ceo':
       return { report, ...about, say: `${upper(spokenInvestor(investor))} wants ${inSentence(profile.wants)}. The worry is ${inSentence(profile.worry)}. Speak to that first.` }
     case 'match':
-      return { report, ...about, say: `Because the state already has what ${spokenInvestor(investor)} needs: ${list(sector.matches.map((m) => inSentence(m.need)))}. I would propose ${sector.place}.` }
+      return { report, ...about, say: `You already have what ${spokenInvestor(investor)} needs: ${list(sector.matches.map((m) => inSentence(m.need)))}. Propose ${sector.place}, with ${inSentence(sector.proposal)}.` }
     case 'meeting':
       return { report, ...about, say: `You have thirty minutes with ${spokenInvestor(investor)}. Open with their worry, then listen. Leave with one thing: ${inSentence(profile.ask)}.` }
     case 'mou': {
       const [worst, ...rest] = inSector(known.stalled).sort((a, b) => b.daysStuck - a.daysStuck)
-      if (!worst) return { report, ...about, say: `No project is stuck${where}.` }
-      return { report, ...about, say: `${count(rest.length + 1, 'project')}${where} ${rest.length ? 'are' : 'is'} stuck. ${rest.length ? 'The longest wait is' : 'It is'} ${worst.daysStuck} days: ${inSentence(worst.blocker)}. ${worst.owner} can clear it.` }
+      if (!worst) return { report, ...about, say: `No deal is stuck${where}.` }
+      return { report, ...about, say: `${count(rest.length + 1, 'deal')}${where} ${rest.length ? 'are' : 'is'} stuck. ${rest.length ? 'The longest wait is' : 'It is'} ${worst.daysStuck} days: ${inSentence(worst.blocker)}. ${upper(worst.owner)} can clear it.` }
     }
     case 'leadership': {
       const waiting = inSector(known.decisions)

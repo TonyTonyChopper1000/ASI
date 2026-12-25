@@ -1,6 +1,6 @@
 import { promisify } from 'node:util'
 import { inflateRaw } from 'node:zlib'
-import { MOVE, QUERIES } from './queries.ts'
+import { MOVE, NOISE, QUERIES, THING } from './queries.ts'
 
 export interface Article {
   title: string
@@ -41,15 +41,15 @@ const decode = (text: string) =>
     return name ? (NAMED[name.toLowerCase()] ?? whole) : code > 31 && code <= 0x10ffff ? String.fromCodePoint(code) : ' '
   })
 
-/** Keeps headlines from articles that mention India, name one of our sectors and report a move. */
+/** Keeps headlines that name one of our sectors and report a move, from anywhere in the world. */
 export function parseArticles(text: string): Article[] {
   return text.split('\n').flatMap((line) => {
-    if (!line.includes('#IN#') || !line.includes('<PAGE_TITLE>')) return []
+    if (!line.includes('<PAGE_TITLE>')) return []
     const cells = line.split('\t')
     const [, stamp, , outlet, url] = cells
     const date = stamp?.match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/)
     const title = decode(line.match(/<PAGE_TITLE>(.*?)<\/PAGE_TITLE>/)?.[1] ?? '').replace(/\s+/g, ' ').trim()
-    if (!date || !outlet || !/^https?:\/\//.test(url ?? '') || !MOVE.test(title) || !Object.values(QUERIES).some((q) => q.test(title))) return []
+    if (!date || !outlet || !/^https?:\/\//.test(url ?? '') || !MOVE.test(title) || !THING.test(title) || NOISE.test(title) || !Object.values(QUERIES).some((q) => q.test(title))) return []
     const [, y, mo, d, h, mi, s] = date
     return [{ title, url, outlet, seenAt: `${y}-${mo}-${d}T${h}:${mi}:${s}Z` }]
   })

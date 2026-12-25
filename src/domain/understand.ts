@@ -6,9 +6,9 @@ const WORDS: Record<ReportId, RegExp[]> = {
   radar: [/\b(chang\w*|happen\w*|new|news|latest|signals?|radar|opportunit\w*)\b/g, /\b(this week|going on)\b/g],
   investors: [/\b(investors?|compan(y|ies)|firms?|fund|rank\w*|best|target)\b/g, /\b(meet|call|approach|contact) first\b/g, /\bwho (should|do|can)\b/g],
   ceo: [/\b(ceo|chief executive|chairman|chairperson|founder|boss|decides?|worr(y|ies|ied)|concerns?)\b/g, /\bwhat (does|do|did) .*\b(want|care)\b/g],
-  match: [/\b(why|match\w*|fit|fits|choose|suit\w*|offer|advantage)\b/g],
+  match: [/\b(why|right|match\w*|fit|fits|choose|suit\w*|offer|advantage)\b/g],
   meeting: [/\b(meeting|prepare|brief|briefing|agenda|talking points|say to|pitch)\b/g],
-  mou: [/\b(mous?|stuck|stalled|delay\w*|blocked|pending|projects?|commitments?|agreements?|grounded|converted|progress|track)\b/g],
+  mou: [/\b(mous?|deals?|stuck|stalled|delay\w*|blocked|pending|projects?|commitments?|agreements?|grounded|converted|progress|track)\b/g],
   leadership: [/\b(decisions?|decide|approve|approval|priorit\w*|overview|summary|dashboard|status)\b/g, /\b(needs? my|for me|today)\b/g],
 }
 

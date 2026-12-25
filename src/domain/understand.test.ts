@@ -16,7 +16,7 @@ describe('understand', () => {
     ['what is the CEO of the vaccine maker worried about', 'ceo', 'pharma', 'vaccine-maker-belgium'],
     ['Prepare me for the meeting with the Chip packager', 'meeting', 'chips', 'chip-packager-taiwan'],
     ['show me the latest news in semiconductors', 'radar', 'chips', null],
-    ['are any port projects delayed', 'mou', 'ports', null],
+    ['are any port deals delayed', 'mou', 'ports', null],
     ['what is the weather', null, null, null],
   ])('%s', (question, report, sectorId, investorId) => expect(understand(question, sectors)).toEqual({ report, sectorId, investorId }))
 })
@@ -24,7 +24,7 @@ describe('understand', () => {
 it('hears when it is being spoken to rather than asked', () => {
   expect(command('Okay Friday, go back')).toBe('home')
   expect(command('Thank you, Friday.')).toBe('sleep')
-  expect(command('Which projects are stuck?')).toBeNull()
+  expect(command('Which deals are stuck?')).toBeNull()
 })
 
 describe('ask', () => {

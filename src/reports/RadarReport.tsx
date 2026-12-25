@@ -25,7 +25,7 @@ export default function RadarReport() {
             <p className="lead">{chosen.what}.</p>
             <dl className="facts">
               <div><dt>{chosen.url ? 'Suggested move' : 'Next move'}</dt><dd>{chosen.move}</dd></div>
-              <div><dt>{chosen.url ? 'Suggested site' : 'Best site'}</dt><dd>{sector.place}</dd></div>
+              {investor && <div><dt>Best site</dt><dd>{sector.place}</dd></div>}
               <div><dt>Read in</dt><dd>{chosen.source}, {seenLabel(chosen, new Date()).toLowerCase()}</dd></div>
             </dl>
             {chosen.url && <a className="button" href={chosen.url} target="_blank" rel="noreferrer">Read the article</a>}

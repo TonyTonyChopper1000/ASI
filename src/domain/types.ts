@@ -1,9 +1,9 @@
-/** Figures the state has published. */
-export interface PublicFigures {
+/** Every deal in progress, and how far each has come. */
+export interface Portfolio {
   proposals: number
   converted: number
   grounded: number
-  /** Values in lakh crore rupees. */
+  /** Values in billions of US dollars. */
   promisedValue: number
   convertedValue: number
   groundedValue: number
@@ -15,7 +15,7 @@ export interface Investor {
   id: string
   kind: string
   country: string
-  /** Fit with Andhra Pradesh, 0 to 100. */
+  /** How well they fit what you offer, 0 to 100. */
   fit: number
 }
 
@@ -38,8 +38,10 @@ export interface Sector {
   id: string
   name: string
   shortName: string
+  /** City that suits the sector best. */
   place: string
-  policy: string
+  /** What to put on the table. */
+  proposal: string
   /** Best fit first. */
   investors: Investor[]
   profile: Profile
@@ -87,7 +89,6 @@ export interface Decision {
   sectorId: string
   what: string
   why: string
-  town: string
   approvedLabel: string
 }
 
