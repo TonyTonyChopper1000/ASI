@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muggu for Andhra Pradesh</title>
+<meta name="claude:search" content="An interactive product prototype for a government investment intelligence engine, drawn as a South Indian rangoli knowledge graph. One woven line regroups 64 dots into a radar, a garland, a clock, a tower and a state map as you scroll. Visitors pick a sector, read briefings, step through a meeting and drag a slider to see more projects built. Red, white and turmeric colour bands.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a href="#home" class="brand"><b lang="te">ముగ్గు</b> Muggu</a>
+  <nav aria-label="Chapters"><a href="#radar" data-for="radar investors ceo">Before</a><a href="#match" data-for="match meeting">Davos</a><a href="#tracker" data-for="tracker map">After</a><a href="#win">The win</a></nav>
+</header>
+<canvas id="thread" aria-hidden="true"></canvas>
+<main>
+<section id="home" class="red hero" data-form="hero" data-ink="red">
+  <div class="stage"></div>
+  <div class="copy">
+    <h1>₹22.6 lakh crore has been promised to Andhra. Let’s build all of it.</h1>
+    <p>Muggu is one investment engine for the Government of Andhra Pradesh. It finds the right investor, prepares the meeting, and follows every promise until there are jobs.</p>
+    <p class="go"><a class="btn" href="#radar">Follow the thread</a> <strong id="count"></strong></p>
+    <p class="small">A muggu joins every dot with one unbroken line. So does this one: 56 investor types, seven sectors, one state. Touch any dot.</p>
+  </div>
+</section>
+
+<section id="radar" class="red" data-form="radar" data-ink="red">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>Hear it before other states do</h2>
+    <p><b>Opportunity Radar</b> listens to investment news worldwide and keeps what Andhra can act on. The closer to the centre, the sooner you should move.</p>
+    <div class="panel" id="signals" role="group" aria-label="Signals"></div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="investors" class="red" data-form="investors" data-ink="red">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>Know who is ready to invest</h2>
+    <p><b>Investor Intelligence</b> hangs the world on seven strings, one for each priority sector. Pick a string. The rest of this page follows your choice.</p>
+    <div class="chips" id="chips" role="group" aria-label="Priority sector"></div>
+    <div class="panel" id="ranked" role="group" aria-label="Investors ranked by fit"></div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="ceo" class="red" data-form="ceo" data-ink="red">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>Understand the person who decides</h2>
+    <p><b>CEO Intelligence</b> reads speeches, filings and hiring, then ties the facts together until one clear picture is left.</p>
+    <div class="panel" id="dossier" aria-live="polite"></div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="match" class="white flip" data-form="match" data-ink="white">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>Arrive in Davos with the answer</h2>
+    <p><b>AI Matchmaking</b> ties what the investor needs to what Andhra already has: a place, a policy and a person.</p>
+    <div class="panel" id="pairs" aria-live="polite"></div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="meeting" class="white flip" data-form="meeting" data-ink="white">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>Win the thirty minutes</h2>
+    <p><b>Meeting Copilot</b> gives the minister one page, timed to the minute. Drag through the meeting.</p>
+    <div class="panel">
+      <label for="minute">Minute <output id="mno">12</output> of 30</label>
+      <input type="range" id="minute" min="0" max="30" value="12">
+      <div id="brief" aria-live="polite"></div>
+    </div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="tracker" class="gold" data-form="tracker" data-ink="gold">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>303 projects are grounded. 411 are waiting.</h2>
+    <p><b>MoU Tracker</b> follows each promise from handshake to first salary, and says what is holding it up. The tower shows all 714 proposals in true proportion.</p>
+    <div class="panel" id="stuck"></div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="map" class="gold" data-form="map" data-ink="gold">
+  <div class="stage"></div>
+  <div class="copy">
+    <h2>Three decisions this morning, not three hundred files</h2>
+    <p><b>Leadership Dashboard</b> puts the whole state on one screen, and brings forward only what needs a leader’s word.</p>
+    <div class="panel" id="decisions"></div>
+    <p class="sample">Sample data</p>
+  </div>
+</section>
+
+<section id="compare" class="dark plain">
+  <h2>Others stop at the report. Muggu stops at the ribbon.</h2>
+  <p>The world’s best research services help you know. A state also has to meet, sign and build.</p>
+  <div class="reach" id="reach"></div>
+  <p class="small">Our reading of each company’s primary offering, not a test of their products.</p>
+</section>
+
+<section id="win" class="red winner">
+  <canvas id="seeds" role="img" aria-label="714 dots, one for each investment proposal. Lit dots are grounded projects."></canvas>
+  <div class="copy">
+    <h2>How Andhra wins</h2>
+    <p>Each dot is one of the 714 proposals. Turmeric dots are already grounded. Drag to add the white ones.</p>
+    <p class="big"><output id="worth" for="more"></output><span>lakh crore being built</span></p>
+    <label for="more"><output id="howmany" for="more"></output> projects grounded</label>
+    <input type="range" id="more" min="303" max="714" value="430">
+    <p id="gain" aria-live="polite"></p>
+    <p class="small">Uses the average value of a project still waiting. Real projects vary widely.</p>
+  </div>
+</section>
+
+<section class="gold close plain">
+  <h2>A muggu begins with the first dot.</h2>
+  <p>Start with two things the government already holds: the list of 714 proposals and the Davos meeting diary. Muggu draws the first thread from there.</p>
+  <p><a class="btn" href="#home">See it again from the start</a></p>
+</section>
+</main>
+<footer>
+  <p><b>What is real.</b> 714 proposals since June 2024 worth ₹22.6 lakh crore, 526 converted (₹17.1 lakh crore) and 303 grounded (₹7.3 lakh crore) are state figures from November 2026, as reported by <a href="https://theprint.in/india/andhra-converts-526-of-714-investment-proposals-into-projects-worth-rs-17-1-lakh-crore/3099438/">PTI in ThePrint</a> and <a href="https://telanganatoday.com/andhra-pradesh-converts-526-investment-proposals-worth-rs-17-1-lakh-crore-into-projects">Telangana Today</a>. One department-wise summary gives a lower grounded value of ₹2.7 lakh crore. MoUs from the November 2026 summit are not included.</p>
+  <p><b>What is sample.</b> Investors, scores, signals, briefings, delays and decisions are examples that show how the product works. No real company or person is described. This is a design prototype, not an official government site.</p>
+</footer>
+<script src="data.js"></script><script src="muggu.js"></script><script src="app.js"></script>
+</body>
+</html>
