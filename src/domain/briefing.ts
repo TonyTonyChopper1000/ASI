@@ -17,4 +17,6 @@ export const STEPS: Step[] = [
   { name: 'Close', from: 26, tip: 'Name the officer, the date and the next call before you stand up.', say: () => 'You have one officer, one number and one date. We will call you on Monday.' },
 ]
 
-export const stepAt = (minute: number) => STEPS.findLastIndex((s) => s.from <= minute)
+/** The whole brief as plain text, for copying into a message or a document. */
+export const briefText = (title: string, p: Profile) =>
+  [title, ...STEPS.map((s, i) => `${s.from} to ${STEPS[i + 1]?.from ?? MEETING_MINUTES} min, ${s.name}: ${s.say(p)} (${s.tip})`)].join('\n')

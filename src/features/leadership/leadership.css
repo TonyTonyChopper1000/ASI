@@ -1,6 +1,0 @@
-.decisions .row{grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding-block:16px}
-.decisions b{display:block;font-size:20px;line-height:1.2}
-.decisions button{min-height:46px;padding:3px 20px 0;border-radius:99px;background:var(--red);color:#fff;font-weight:700}
-.decisions button:hover{background:var(--ink)}
-.decisions button[aria-pressed=true]{background:none;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
-@media(max-width:480px){.decisions .row{grid-template-columns:1fr}.decisions button{justify-self:start}}

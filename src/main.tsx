@@ -1,4 +1,4 @@
-import '@fontsource-variable/anek-telugu/wdth.css'
+import '@fontsource-variable/inter-tight/wght.css'
 import './styles/global.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'

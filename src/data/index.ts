@@ -10,4 +10,3 @@ export const useSectors = () => useSuspenseQuery({ queryKey: ['sectors'], queryF
 export const useSignals = () => useSuspenseQuery({ queryKey: ['signals'], queryFn: source.signals }).data
 export const useStalledCommitments = () => useSuspenseQuery({ queryKey: ['stalled-commitments'], queryFn: source.stalledCommitments }).data
 export const useDecisions = () => useSuspenseQuery({ queryKey: ['decisions'], queryFn: source.decisions }).data
-export const useServiceGroups = () => useSuspenseQuery({ queryKey: ['service-groups'], queryFn: source.serviceGroups }).data

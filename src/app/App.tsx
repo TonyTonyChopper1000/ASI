@@ -1,38 +1,23 @@
-import { Ceo } from '@/features/ceo/Ceo'
-import { Closing } from '@/features/closing/Closing'
-import { Commitments } from '@/features/commitments/Commitments'
-import { Comparison } from '@/features/comparison/Comparison'
-import { Hero } from '@/features/hero/Hero'
-import { Investors } from '@/features/investors/Investors'
-import { Leadership } from '@/features/leadership/Leadership'
-import { Matchmaking } from '@/features/matchmaking/Matchmaking'
-import { Meeting } from '@/features/meeting/Meeting'
-import { Outcome } from '@/features/outcome/Outcome'
-import { Radar } from '@/features/radar/Radar'
-import { MugguProvider } from '@/muggu/MugguProvider'
+import { useEffect } from 'react'
+import { Boundary } from '@/shared/Boundary'
 import { Footer } from './Footer'
-import { Header } from './Header'
-import { useDeepLink } from './useDeepLink'
+import { Search } from './Search'
+import { useView, VIEWS } from './views'
 
 export function App() {
-  useDeepLink()
+  const { id, View } = useView()
+  useEffect(() => {
+    scrollTo(0, 0)
+  }, [id])
   return (
-    <MugguProvider>
-      <Header />
-      <main>
-        <Hero />
-        <Radar />
-        <Investors />
-        <Ceo />
-        <Matchmaking />
-        <Meeting />
-        <Commitments />
-        <Leadership />
-        <Comparison />
-        <Outcome />
-        <Closing />
-      </main>
+    <div className="shell">
+      <header>
+        <a href="#overview" className="brand" aria-label="ASI, overview"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" /><circle cx="16" cy="16" r="9" /><circle cx="16" cy="16" r="3.6" /></svg><b>ASI</b><span>Investment intelligence</span></a>
+        <nav aria-label="Main">{VIEWS.map((v) => <a key={v.id} href={`#${v.id}`} aria-current={v.id === id ? 'page' : undefined}>{v.name}</a>)}</nav>
+        <Boundary><Search /></Boundary>
+      </header>
+      <main><Boundary key={id}><View /></Boundary></main>
       <Footer />
-    </MugguProvider>
+    </div>
   )
 }

@@ -18,9 +18,9 @@ class Catch extends Component<CatchProps, { failed: boolean }> {
   render() {
     if (!this.state.failed) return this.props.children
     return (
-      <div className="panel notice" role="alert">
-        <p>This part could not be loaded. The rest of the page still works.</p>
-        <button type="button" className="btn" onClick={this.retry}>Try again</button>
+      <div className="notice" role="alert">
+        <p>This part could not be loaded. Everything else still works.</p>
+        <button type="button" className="button" onClick={this.retry}>Try again</button>
       </div>
     )
   }
@@ -32,7 +32,7 @@ export function Boundary({ children }: { children: ReactNode }) {
     <QueryErrorResetBoundary>
       {({ reset }) => (
         <Catch onRetry={reset}>
-          <Suspense fallback={<div className="panel notice" role="status">Loading</div>}>{children}</Suspense>
+          <Suspense fallback={<div className="notice" role="status">Loading</div>}>{children}</Suspense>
         </Catch>
       )}
     </QueryErrorResetBoundary>

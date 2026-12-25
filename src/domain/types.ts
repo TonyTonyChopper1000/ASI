@@ -46,18 +46,23 @@ export interface Sector {
   matches: Match[]
 }
 
+export type Urgency = 'now' | 'prepare' | 'watch'
+
 export interface Signal {
   id: string
   sectorId: string
-  /** 0 is the most urgent and sits at the centre of the radar; 63 is the outer edge. */
-  distance: number
+  investorId: string
+  urgency: Urgency
   when: string
   what: string
+  /** Kind of document it was read in. */
+  source: string
   move: string
 }
 
 export interface StalledCommitment {
   id: string
+  sectorId: string
   investor: string
   stage: 'Signed' | 'Converted'
   blocker: string
@@ -67,15 +72,9 @@ export interface StalledCommitment {
 
 export interface Decision {
   id: string
+  sectorId: string
   what: string
   why: string
   town: string
   approvedLabel: string
-}
-
-export interface ServiceGroup {
-  names: string
-  offering: string
-  /** How many of the five stages (find, understand, meet, sign, build) it covers. */
-  reach: number
 }
