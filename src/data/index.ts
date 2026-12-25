@@ -16,6 +16,7 @@ export const usePortfolio = () => useSuspenseQuery({ queryKey: ['portfolio'], qu
 export const useSectors = () => useSuspenseQuery({ queryKey: ['sectors'], queryFn: source.sectors }).data
 export const useSignalFeed = () => useSuspenseQuery({ queryKey: ['signals'], queryFn: source.signals }).data
 export const useInvestorNews = () => useSuspenseQuery({ queryKey: ['investor-news'], queryFn: source.investorNews }).data
+export const useGraph = () => useSuspenseQuery({ queryKey: ['graph'], queryFn: () => source.graph() }).data
 export const useSignals = () => useSignalFeed().signals
 export const useStalledCommitments = () => useSuspenseQuery({ queryKey: ['stalled-commitments'], queryFn: source.stalledCommitments }).data
 export const useDecisions = () => useSuspenseQuery({ queryKey: ['decisions'], queryFn: source.decisions }).data

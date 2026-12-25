@@ -10,7 +10,7 @@ export function signalName(signal: Signal, sectors: Sector[]): string {
   return investor ? investorLabel(investor) : 'Unknown company'
 }
 
-export function seenLabel({ when, seenAt }: Signal, now: Date): string {
+export function seenLabel({ when, seenAt }: Pick<Signal, 'when' | 'seenAt'>, now: Date): string {
   if (!seenAt) return when ?? 'Date unknown'
   const days = Math.floor((now.getTime() - Date.parse(seenAt)) / DAY)
   return days < 1 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`

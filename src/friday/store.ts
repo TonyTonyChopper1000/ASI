@@ -28,6 +28,8 @@ interface Friday extends Topic {
   heard: string
   sound: boolean
   signalId: string | null
+  /** Chosen points of the graph: none, one, or two to join. */
+  nodeIds: string[]
   approved: string[]
   /** Grows with each word said or heard. The orb moves with it. */
   beat: number
@@ -42,6 +44,7 @@ interface Friday extends Topic {
   setSector: (id: string | null) => void
   setInvestor: (id: string) => void
   openSignal: (id: string) => void
+  openNodes: (ids: string[]) => void
   toggleApproved: (id: string) => void
 }
 
@@ -84,6 +87,7 @@ export const useFriday = create<Friday>()(
         sectorId: null,
         investorId: null,
         signalId: null,
+        nodeIds: [],
         approved: [],
         beat: 0,
         wake: () => say(GREETING, () => canListen && get().listen()),
@@ -110,7 +114,7 @@ export const useFriday = create<Friday>()(
             ([answer]) => {
               if (stale) return
               if (answer.report) {
-                set({ sectorId: answer.sectorId, investorId: answer.investorId, signalId: null })
+                set({ sectorId: answer.sectorId, investorId: answer.investorId, signalId: null, nodeIds: answer.nodeIds ?? [] })
                 goTo(answer.report)
               }
               say(answer.say, () => {})
@@ -142,6 +146,7 @@ export const useFriday = create<Friday>()(
         setSector: (sectorId) => set({ sectorId, investorId: null, signalId: null }),
         setInvestor: (investorId) => set({ investorId }),
         openSignal: (signalId) => set({ signalId }),
+        openNodes: (nodeIds) => set({ nodeIds }),
         toggleApproved: (id) => set((s) => ({ approved: s.approved.includes(id) ? s.approved.filter((x) => x !== id) : [...s.approved, id] })),
       }
     },

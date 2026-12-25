@@ -3,7 +3,7 @@
 Know first. Move first. A voice assistant for investors and innovators anywhere in the world. Ask a question by speaking, typing or tapping. Friday answers aloud and opens a report made for that question. This is the interface, running on sample data apart from the radar.
 
 1. **Asleep.** The glass bubble waits. One tap wakes it, which browsers also require before a page may speak.
-2. **Greeting.** Friday says hello and offers seven questions.
+2. **Greeting.** Friday says hello and offers eight questions.
 3. **Listening.** The bubble moves with each word.
 4. **Thinking.** The bubble spins and stirs.
 5. **Report.** The bubble moves to the corner, the answer is spoken, and the evidence fills the screen.
@@ -26,7 +26,7 @@ npm run dev
 | --- | --- |
 | `src/friday/` | The conversation: `store.ts` runs it, `voice.ts` speaks and listens, `orb/` draws Friday in WebGL |
 | `src/reports/` | One report per kind of question |
-| `src/domain/` | Types and rules with no interface in them: understanding, answers, the seven questions |
+| `src/domain/` | Types and rules with no interface in them: understanding, answers, the eight questions |
 | `src/data/` | The only door data comes through |
 | `radar/` | The job that finds live signals. Runs in Node, never in the browser |
 | `src/styles/` | All styles |
@@ -39,7 +39,7 @@ Implement `ask(question, topic)` from `src/data/source.ts` against your API and 
 { report: 'investors', sectorId: 'energy', investorId: null, say: 'Meet the electrolyser maker first.' }
 ```
 
-Return `report: null` when there is no answer, and Friday offers the seven questions again. Until then, `src/domain/understand.ts` matches key words and `src/domain/answer.ts` writes the sentence.
+Return `report: null` when there is no answer, and Friday offers the eight questions again. Until then, `src/domain/understand.ts` matches key words and `src/domain/answer.ts` writes the sentence.
 
 Speaking and listening use the browser. Listening works in Chrome, Edge and Safari, needs a secure address (https or localhost), and may send audio to the browser maker. Elsewhere Friday works by typing. To use another speech service, replace `src/friday/voice.ts`.
 
@@ -57,6 +57,15 @@ The radar does not refresh by itself. Run the job again for newer news. If it fa
 To choose signals without an API key, run `npm run radar -- --collect`, write the picks in the shape of `Findings` in `radar/classify.ts`, and run `npm run radar -- --picks picks.json`. An article's number is its place in `radar/.cache/articles.json`, counting from 1.
 
 Only headlines are read. The link, outlet and date come from the article, and a company that is not in the headline is dropped. The words searched for are in `radar/queries.ts`, the rules for urgency in `radar/classify.ts`.
+
+## Knowledge graph
+
+`graph()` joins everything Friday knows. Each connection reads as a sentence, says whether it is live news or a sample, and links to its article. Ask "How is TSMC connected to Rheinmetall?", click a point, or search for one.
+
+- `src/domain/knowledge.ts` builds the graph, finds names in a question and traces the way between two points.
+- `src/reports/knowledge/` draws it in 3D on a canvas.
+- Live connections come from `links` in `public/data/signals.json`. `npm run radar` writes them, and drops any name that is not in the headline.
+- `src/data/sample/company.ts` is a made-up company with suppliers, policies and risks. Replace it, or return your own nodes and links from `graph()`.
 
 ## Add more live intelligence
 

@@ -10,7 +10,20 @@
       "move": "Offer another port-side site",
       "source": "thehindubusinessline.com",
       "url": "https://www.thehindubusinessline.com/economy/logistics/acme-green-hydrogen-withdraws-52474-crore-thoothukudi-project-surrenders-220-acres-to-voc-port-authority/article71848372.ece",
-      "seenAt": "2026-12-23T14:45:00Z"
+      "seenAt": "2026-12-23T14:45:00Z",
+      "links": [
+        {
+          "says": "withdraws a hydrogen project in",
+          "kind": "place",
+          "name": "Thoothukudi",
+          "country": "India"
+        },
+        {
+          "says": "gives land back to",
+          "kind": "organisation",
+          "name": "VOC Port Authority"
+        }
+      ]
     },
     {
       "id": "https://www.wfae.org/business/2026-12-22/silfab-solar-seeks-creditor-protection-looks-for-buyer-amid-fort-mill-plant-controversy",
@@ -21,7 +34,15 @@
       "move": "Request the sale documents",
       "source": "wfae.org",
       "url": "https://www.wfae.org/business/2026-12-22/silfab-solar-seeks-creditor-protection-looks-for-buyer-amid-fort-mill-plant-controversy",
-      "seenAt": "2026-12-22T15:15:00Z"
+      "seenAt": "2026-12-22T15:15:00Z",
+      "links": [
+        {
+          "says": "has a plant in",
+          "kind": "place",
+          "name": "Fort Mill",
+          "country": "United States"
+        }
+      ]
     },
     {
       "id": "https://www.hellenicshippingnews.com/hd-hyundai-seeks-confirmed-ship-orders-from-india-ahead-of-4-billion-shipyard-decision/",
@@ -32,7 +53,14 @@
       "move": "Bring an order or a site this week",
       "source": "hellenicshippingnews.com",
       "url": "https://www.hellenicshippingnews.com/hd-hyundai-seeks-confirmed-ship-orders-from-india-ahead-of-4-billion-shipyard-decision/",
-      "seenAt": "2026-12-21T23:15:00Z"
+      "seenAt": "2026-12-21T23:15:00Z",
+      "links": [
+        {
+          "says": "wants ship orders from",
+          "kind": "place",
+          "name": "India"
+        }
+      ]
     },
     {
       "id": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
@@ -43,7 +71,19 @@
       "move": "Introduce parts makers for the bid",
       "source": "hindustantimes.com",
       "url": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
-      "seenAt": "2026-12-20T18:00:00Z"
+      "seenAt": "2026-12-20T18:00:00Z",
+      "links": [
+        {
+          "says": "eyes aircraft production in",
+          "kind": "place",
+          "name": "India"
+        },
+        {
+          "says": "hopes to supply",
+          "kind": "organisation",
+          "name": "IAF"
+        }
+      ]
     },
     {
       "id": "https://thezimbabwemail.com/business/varun-beverages-dairibord-takeover-bid-slips-away-nssa-boosts-stake-14-5-percent/",
@@ -54,7 +94,14 @@
       "move": "Suggest another target in the region",
       "source": "thezimbabwemail.com",
       "url": "https://thezimbabwemail.com/business/varun-beverages-dairibord-takeover-bid-slips-away-nssa-boosts-stake-14-5-percent/",
-      "seenAt": "2026-12-20T16:45:00Z"
+      "seenAt": "2026-12-20T16:45:00Z",
+      "links": [
+        {
+          "says": "misses its takeover of",
+          "kind": "organisation",
+          "name": "Dairibord"
+        }
+      ]
     },
     {
       "id": "https://gcaptain.com/rheinmetall-eyes-tampa-frigate-shipyard-contingent-on-u-s-navy-selection/",
@@ -65,7 +112,20 @@
       "move": "Ask which partners the bid still needs",
       "source": "gcaptain.com",
       "url": "https://gcaptain.com/rheinmetall-eyes-tampa-frigate-shipyard-contingent-on-u-s-navy-selection/",
-      "seenAt": "2026-12-19T00:00:00Z"
+      "seenAt": "2026-12-19T00:00:00Z",
+      "links": [
+        {
+          "says": "eyes a shipyard in",
+          "kind": "place",
+          "name": "Tampa",
+          "country": "United States"
+        },
+        {
+          "says": "needs to be chosen by",
+          "kind": "organisation",
+          "name": "U.S. Navy"
+        }
+      ]
     },
     {
       "id": "https://technode.com/2026/12/18/xpeng-reportedly-spinning-off-turing-ai-chip-business-to-seek-outside-funding/",
@@ -87,7 +147,15 @@
       "move": "Prepare a power and cooling offer",
       "source": "afr.com",
       "url": "https://www.afr.com/companies/mining/fortescue-gets-serious-about-building-its-own-pilbara-data-centres-20261225-p61oo1",
-      "seenAt": "2026-12-24T20:30:00Z"
+      "seenAt": "2026-12-24T20:30:00Z",
+      "links": [
+        {
+          "says": "eyes a data centre in",
+          "kind": "place",
+          "name": "Pilbara",
+          "country": "Australia"
+        }
+      ]
     },
     {
       "id": "https://aa.com.tr/en/economy/sk-hynix-to-invest-10b-in-ai-semiconductor-sectors-in-2027/4169415",
@@ -109,7 +177,14 @@
       "move": "Offer cold-chain equipment or sites",
       "source": "livemint.com",
       "url": "https://www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
-      "seenAt": "2026-12-24T09:30:00Z"
+      "seenAt": "2026-12-24T09:30:00Z",
+      "links": [
+        {
+          "says": "raises money from",
+          "kind": "organisation",
+          "name": "Sofina"
+        }
+      ]
     },
     {
       "id": "https://www.fukuoka-now.com/en/news/yamae-plans-%C2%A530-billion-miyazaki-logistics-hub-and-300-new-jobs/",
@@ -120,7 +195,15 @@
       "move": "Offer automation or cold storage",
       "source": "fukuoka-now.com",
       "url": "https://www.fukuoka-now.com/en/news/yamae-plans-%C2%A530-billion-miyazaki-logistics-hub-and-300-new-jobs/",
-      "seenAt": "2026-12-24T03:15:00Z"
+      "seenAt": "2026-12-24T03:15:00Z",
+      "links": [
+        {
+          "says": "plans a logistics hub in",
+          "kind": "place",
+          "name": "Miyazaki",
+          "country": "Japan"
+        }
+      ]
     },
     {
       "id": "https://biomassmagazine.com/articles/synhelion-receives-25-million-from-lockheed-martin-to-build-a-synthetic-fuel-demonstration-plant-for-critical-infrastructure-and-defense-in-switzerland",
@@ -131,7 +214,14 @@
       "move": "Ask where the next plant could go",
       "source": "biomassmagazine.com",
       "url": "https://biomassmagazine.com/articles/synhelion-receives-25-million-from-lockheed-martin-to-build-a-synthetic-fuel-demonstration-plant-for-critical-infrastructure-and-defense-in-switzerland",
-      "seenAt": "2026-12-23T17:45:00Z"
+      "seenAt": "2026-12-23T17:45:00Z",
+      "links": [
+        {
+          "says": "receives $25 million from",
+          "kind": "organisation",
+          "name": "Lockheed Martin"
+        }
+      ]
     },
     {
       "id": "https://www.latimes.com/b2b/space-tech/story/2026-12-23/amca-raises-960-million-defense-parts",
@@ -153,7 +243,15 @@
       "move": "Line up suppliers near the site",
       "source": "design-reuse.com",
       "url": "https://www.design-reuse.com/news/202531620-tsmc-announces-plan-to-build-and-operate-an-advanced-semiconductor-fab-in-texas-/",
-      "seenAt": "2026-12-21T18:15:00Z"
+      "seenAt": "2026-12-21T18:15:00Z",
+      "links": [
+        {
+          "says": "plans a chip factory in",
+          "kind": "place",
+          "name": "Texas",
+          "country": "United States"
+        }
+      ]
     },
     {
       "id": "https://gcaptain.com/msc-cruises-finalizes-mega-order-for-four-cruise-ships-at-meyer-werft-eyes-potential-stake-in-shipyard/",
@@ -164,7 +262,14 @@
       "move": "Ask who else may join the stake",
       "source": "gcaptain.com",
       "url": "https://gcaptain.com/msc-cruises-finalizes-mega-order-for-four-cruise-ships-at-meyer-werft-eyes-potential-stake-in-shipyard/",
-      "seenAt": "2026-12-21T18:15:00Z"
+      "seenAt": "2026-12-21T18:15:00Z",
+      "links": [
+        {
+          "says": "orders four ships from",
+          "kind": "organisation",
+          "name": "Meyer Werft"
+        }
+      ]
     },
     {
       "id": "https://compoundsemiconductor.net/article/126232/US_start-up_1AU_raises_325m_for_directed_energy_systems",
@@ -175,7 +280,14 @@
       "move": "Ask about its first factory",
       "source": "compoundsemiconductor.net",
       "url": "https://compoundsemiconductor.net/article/126232/US_start-up_1AU_raises_325m_for_directed_energy_systems",
-      "seenAt": "2026-12-21T16:30:00Z"
+      "seenAt": "2026-12-21T16:30:00Z",
+      "links": [
+        {
+          "says": "is based in",
+          "kind": "place",
+          "name": "US"
+        }
+      ]
     },
     {
       "id": "https://thestatesmanonline.com/seacom-plans-2-billion-subsea-cable-to-boost-african-connectivity/",
@@ -197,7 +309,14 @@
       "move": "Share solar projects that are for sale",
       "source": "energylivenews.com",
       "url": "https://www.energylivenews.com/2026/12/18/octopus-buys-us-solar-farms-amid-1-5bn-investment-plans/",
-      "seenAt": "2026-12-18T16:30:00Z"
+      "seenAt": "2026-12-18T16:30:00Z",
+      "links": [
+        {
+          "says": "buys solar farms in",
+          "kind": "place",
+          "name": "US"
+        }
+      ]
     },
     {
       "id": "https://econotimes.com/PAI-Pharma-Plans-44-7-Million-Expansion-in-South-Carolina-1787986",
@@ -208,7 +327,15 @@
       "move": "Offer equipment and contract work",
       "source": "econotimes.com",
       "url": "https://econotimes.com/PAI-Pharma-Plans-44-7-Million-Expansion-in-South-Carolina-1787986",
-      "seenAt": "2026-12-18T16:15:00Z"
+      "seenAt": "2026-12-18T16:15:00Z",
+      "links": [
+        {
+          "says": "plans to expand in",
+          "kind": "place",
+          "name": "South Carolina",
+          "country": "United States"
+        }
+      ]
     },
     {
       "id": "https://www.investegate.co.uk/announcement/gnw/france-telecom-sa-adr--0oqv/orange-orange-and-morrison-sign-definitive-a-/9944187",
@@ -219,7 +346,19 @@
       "move": "Ask which sites come first",
       "source": "investegate.co.uk",
       "url": "https://www.investegate.co.uk/announcement/gnw/france-telecom-sa-adr--0oqv/orange-orange-and-morrison-sign-definitive-a-/9944187",
-      "seenAt": "2026-12-24T14:45:00Z"
+      "seenAt": "2026-12-24T14:45:00Z",
+      "links": [
+        {
+          "says": "signs a data centre venture with",
+          "kind": "organisation",
+          "name": "Morrison"
+        },
+        {
+          "says": "will build data centres in",
+          "kind": "place",
+          "name": "France"
+        }
+      ]
     },
     {
       "id": "https://smallbiztrends.com/att-t-mobile-and-verizon-pick-ast-spacemobile-for-satellite-coverage-partnership/",
@@ -230,7 +369,24 @@
       "move": "Track its ground station needs",
       "source": "smallbiztrends.com",
       "url": "https://smallbiztrends.com/att-t-mobile-and-verizon-pick-ast-spacemobile-for-satellite-coverage-partnership/",
-      "seenAt": "2026-12-24T13:30:00Z"
+      "seenAt": "2026-12-24T13:30:00Z",
+      "links": [
+        {
+          "says": "signs a satellite partnership with",
+          "kind": "organisation",
+          "name": "AT&T"
+        },
+        {
+          "says": "signs a satellite partnership with",
+          "kind": "organisation",
+          "name": "T-Mobile"
+        },
+        {
+          "says": "signs a satellite partnership with",
+          "kind": "organisation",
+          "name": "Verizon"
+        }
+      ]
     },
     {
       "id": "https://timesofoman.com/article/180780-shaily-selects-abu-dhabi-for-its-first-largest-medical-device-manufacturing-facility-outside-india",
@@ -241,7 +397,20 @@
       "move": "Learn what decided the site",
       "source": "timesofoman.com",
       "url": "https://timesofoman.com/article/180780-shaily-selects-abu-dhabi-for-its-first-largest-medical-device-manufacturing-facility-outside-india",
-      "seenAt": "2026-12-24T08:15:00Z"
+      "seenAt": "2026-12-24T08:15:00Z",
+      "links": [
+        {
+          "says": "opens a factory in",
+          "kind": "place",
+          "name": "Abu Dhabi",
+          "country": "UAE"
+        },
+        {
+          "says": "expands beyond",
+          "kind": "place",
+          "name": "India"
+        }
+      ]
     },
     {
       "id": "https://www.koreaherald.com/article/10979537",
@@ -252,7 +421,15 @@
       "move": "Ask about overseas plans",
       "source": "koreaherald.com",
       "url": "https://www.koreaherald.com/article/10979537",
-      "seenAt": "2026-12-24T03:00:00Z"
+      "seenAt": "2026-12-24T03:00:00Z",
+      "links": [
+        {
+          "says": "partners with",
+          "kind": "place",
+          "name": "Boryeong",
+          "country": "South Korea"
+        }
+      ]
     },
     {
       "id": "https://cleantechnica.com/2026/12/23/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas/",
@@ -263,7 +440,15 @@
       "move": "Offer materials for the line",
       "source": "cleantechnica.com",
       "url": "https://cleantechnica.com/2026/12/23/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas/",
-      "seenAt": "2026-12-23T20:30:00Z"
+      "seenAt": "2026-12-23T20:30:00Z",
+      "links": [
+        {
+          "says": "builds a solar module factory in",
+          "kind": "place",
+          "name": "Texas",
+          "country": "United States"
+        }
+      ]
     },
     {
       "id": "http://bworldonline.com/corporate/2026/12/22/803022/jg-summit-expands-logistics-business-with-49-stake-in-dhl-unit/",
@@ -274,7 +459,14 @@
       "move": "Ask about new warehouse needs",
       "source": "bworldonline.com",
       "url": "http://bworldonline.com/corporate/2026/12/22/803022/jg-summit-expands-logistics-business-with-49-stake-in-dhl-unit/",
-      "seenAt": "2026-12-23T14:30:00Z"
+      "seenAt": "2026-12-23T14:30:00Z",
+      "links": [
+        {
+          "says": "buys 49% of a unit of",
+          "kind": "organisation",
+          "name": "DHL"
+        }
+      ]
     },
     {
       "id": "https://www.rttnews.com/3725235/qnity-electronics-to-acquire-taiwan-campus-for-38-mln-to-expand-ai-chip-capacity.aspx",
@@ -285,7 +477,14 @@
       "move": "Follow its hiring",
       "source": "rttnews.com",
       "url": "https://www.rttnews.com/3725235/qnity-electronics-to-acquire-taiwan-campus-for-38-mln-to-expand-ai-chip-capacity.aspx",
-      "seenAt": "2026-12-23T13:00:00Z"
+      "seenAt": "2026-12-23T13:00:00Z",
+      "links": [
+        {
+          "says": "buys a campus in",
+          "kind": "place",
+          "name": "Taiwan"
+        }
+      ]
     },
     {
       "id": "https://www.logisticsmanager.com/mg-acquires-1-36-million-ft%C2%B2-of-logistics-space-in-italy/",
@@ -296,7 +495,14 @@
       "move": "Share similar properties",
       "source": "logisticsmanager.com",
       "url": "https://www.logisticsmanager.com/mg-acquires-1-36-million-ft%C2%B2-of-logistics-space-in-italy/",
-      "seenAt": "2026-12-23T10:00:00Z"
+      "seenAt": "2026-12-23T10:00:00Z",
+      "links": [
+        {
+          "says": "buys warehouses in",
+          "kind": "place",
+          "name": "Italy"
+        }
+      ]
     },
     {
       "id": "https://www.dcvelocity.com/logistics/manufacturing/ge-aerospace-to-build-350-million-engine-factory-in-ohio",
@@ -307,7 +513,15 @@
       "move": "Note its supplier needs",
       "source": "dcvelocity.com",
       "url": "https://www.dcvelocity.com/logistics/manufacturing/ge-aerospace-to-build-350-million-engine-factory-in-ohio",
-      "seenAt": "2026-12-22T22:45:00Z"
+      "seenAt": "2026-12-22T22:45:00Z",
+      "links": [
+        {
+          "says": "builds an engine factory in",
+          "kind": "place",
+          "name": "Ohio",
+          "country": "United States"
+        }
+      ]
     },
     {
       "id": "https://www.areadevelopment.com/newsItems/12-22-2026/coreweave-ellisville-mississippi.shtml",
@@ -318,7 +532,15 @@
       "move": "Follow its power supply",
       "source": "areadevelopment.com",
       "url": "https://www.areadevelopment.com/newsItems/12-22-2026/coreweave-ellisville-mississippi.shtml",
-      "seenAt": "2026-12-22T19:45:00Z"
+      "seenAt": "2026-12-22T19:45:00Z",
+      "links": [
+        {
+          "says": "plans data centre operations in",
+          "kind": "place",
+          "name": "Mississippi",
+          "country": "United States"
+        }
+      ]
     },
     {
       "id": "https://zenopa.com/news/amgen-and-souffle-sign-7-1bn-sirna-collaboration",
@@ -329,7 +551,14 @@
       "move": "Look for similar young firms",
       "source": "zenopa.com",
       "url": "https://zenopa.com/news/amgen-and-souffle-sign-7-1bn-sirna-collaboration",
-      "seenAt": "2026-12-22T14:15:00Z"
+      "seenAt": "2026-12-22T14:15:00Z",
+      "links": [
+        {
+          "says": "signs a drug collaboration with",
+          "kind": "organisation",
+          "name": "Soufflé"
+        }
+      ]
     },
     {
       "id": "https://www.poweronline.com/doc/acwa-and-pln-sign-year-power-purchase-agreement-for-the-mwac-kedungombo-floating-solar-plant-in-central-java-indonesia-0001",
@@ -340,7 +569,19 @@
       "move": "Track its next tender",
       "source": "poweronline.com",
       "url": "https://www.poweronline.com/doc/acwa-and-pln-sign-year-power-purchase-agreement-for-the-mwac-kedungombo-floating-solar-plant-in-central-java-indonesia-0001",
-      "seenAt": "2026-12-22T12:00:00Z"
+      "seenAt": "2026-12-22T12:00:00Z",
+      "links": [
+        {
+          "says": "signs a power contract with",
+          "kind": "organisation",
+          "name": "PLN"
+        },
+        {
+          "says": "will run floating solar in",
+          "kind": "place",
+          "name": "Indonesia"
+        }
+      ]
     },
     {
       "id": "https://www.undercurrentnews.com/2026/12/22/cooke-profand-investments-caught-up-in-e50m-greek-aquaculture-planning-impasse/",
@@ -351,7 +592,14 @@
       "move": "Watch for sites it may sell",
       "source": "undercurrentnews.com",
       "url": "https://www.undercurrentnews.com/2026/12/22/cooke-profand-investments-caught-up-in-e50m-greek-aquaculture-planning-impasse/",
-      "seenAt": "2026-12-22T11:30:00Z"
+      "seenAt": "2026-12-22T11:30:00Z",
+      "links": [
+        {
+          "says": "faces the same delay as",
+          "kind": "organisation",
+          "name": "Profand"
+        }
+      ]
     },
     {
       "id": "https://www.digitimes.com/news/a20261222PD210/materials-taiwan-joint-venture-aemc-manufacturing.html",
@@ -362,7 +610,19 @@
       "move": "Ask who will supply it",
       "source": "digitimes.com",
       "url": "https://www.digitimes.com/news/a20261222PD210/materials-taiwan-joint-venture-aemc-manufacturing.html",
-      "seenAt": "2026-12-22T04:45:00Z"
+      "seenAt": "2026-12-22T04:45:00Z",
+      "links": [
+        {
+          "says": "sets up a venture with",
+          "kind": "organisation",
+          "name": "Advanced Echem"
+        },
+        {
+          "says": "will make chip materials in",
+          "kind": "place",
+          "name": "Taiwan"
+        }
+      ]
     },
     {
       "id": "https://www.standard-freeholder.com/press-releases/newsfile/desan-shipyard-and-east-coast-repair-sign-mou-to-pursue-u-s-navy-frigate-program/",
@@ -373,7 +633,19 @@
       "move": "Follow the bid",
       "source": "standard-freeholder.com",
       "url": "https://www.standard-freeholder.com/press-releases/newsfile/desan-shipyard-and-east-coast-repair-sign-mou-to-pursue-u-s-navy-frigate-program/",
-      "seenAt": "2026-12-21T18:45:00Z"
+      "seenAt": "2026-12-21T18:45:00Z",
+      "links": [
+        {
+          "says": "teams up with",
+          "kind": "organisation",
+          "name": "East Coast Repair"
+        },
+        {
+          "says": "hopes to build frigates for",
+          "kind": "organisation",
+          "name": "U.S. Navy"
+        }
+      ]
     },
     {
       "id": "https://www.biospectrumindia.com/news/86/29055/aurobindo-pharma-acquires-70-stake-in-us-based-supplements-firm-for-115-5-m.html",
@@ -384,7 +656,14 @@
       "move": "Ask about its next target",
       "source": "biospectrumindia.com",
       "url": "https://www.biospectrumindia.com/news/86/29055/aurobindo-pharma-acquires-70-stake-in-us-based-supplements-firm-for-115-5-m.html",
-      "seenAt": "2026-12-19T14:45:00Z"
+      "seenAt": "2026-12-19T14:45:00Z",
+      "links": [
+        {
+          "says": "buys a supplements firm in",
+          "kind": "place",
+          "name": "US"
+        }
+      ]
     },
     {
       "id": "https://cleantechnica.com/2026/12/18/hyundai-motor-group-signs-investment-agreements-for-saemangeum-ai-data-center-solar-power-projects/",
@@ -395,7 +674,15 @@
       "move": "Note the supplier list",
       "source": "cleantechnica.com",
       "url": "https://cleantechnica.com/2026/12/18/hyundai-motor-group-signs-investment-agreements-for-saemangeum-ai-data-center-solar-power-projects/",
-      "seenAt": "2026-12-19T03:30:00Z"
+      "seenAt": "2026-12-19T03:30:00Z",
+      "links": [
+        {
+          "says": "will build a data centre in",
+          "kind": "place",
+          "name": "Saemangeum",
+          "country": "South Korea"
+        }
+      ]
     },
     {
       "id": "https://asia.nikkei.com/business/business-deals/japan-s-renesas-to-buy-us-chip-software-developer-aras-in-2.25bn-deal",
@@ -406,7 +693,19 @@
       "move": "Watch for units it may sell",
       "source": "nikkei.com",
       "url": "https://asia.nikkei.com/business/business-deals/japan-s-renesas-to-buy-us-chip-software-developer-aras-in-2.25bn-deal",
-      "seenAt": "2026-12-18T20:15:00Z"
+      "seenAt": "2026-12-18T20:15:00Z",
+      "links": [
+        {
+          "says": "buys",
+          "kind": "organisation",
+          "name": "Aras"
+        },
+        {
+          "says": "is based in",
+          "kind": "place",
+          "name": "Japan"
+        }
+      ]
     },
     {
       "id": "https://www.rediff.com/business/report/belrise-industries-to-acquire-spanish-aerospace-firm-ae-group/20261218.htm",
@@ -417,7 +716,14 @@
       "move": "Ask about its next purchase",
       "source": "rediff.com",
       "url": "https://www.rediff.com/business/report/belrise-industries-to-acquire-spanish-aerospace-firm-ae-group/20261218.htm",
-      "seenAt": "2026-12-18T17:30:00Z"
+      "seenAt": "2026-12-18T17:30:00Z",
+      "links": [
+        {
+          "says": "buys",
+          "kind": "organisation",
+          "name": "AE Group"
+        }
+      ]
     }
   ]
 }
