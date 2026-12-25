@@ -4,7 +4,8 @@ import { z } from 'zod'
 import type { Sector } from '../src/domain/types.ts'
 import type { Article } from './gdelt.ts'
 
-const Findings = z.object({
+/** What Claude returns, and the shape of a picks file. */
+export const Findings = z.object({
   signals: z.array(
     z.object({
       article: z.number().int().describe('Number of the headline this comes from'),
@@ -20,7 +21,7 @@ export type Finding = z.infer<typeof Findings>['signals'][number]
 
 const SYSTEM = `You read news headlines for the investment team of the Government of Andhra Pradesh, India. Pick out the headlines that show a named company may soon choose where to build, buy or partner, so the team can approach it.
 
-Keep a headline only if it names a specific company and reports something that company did or plans. Leave out share prices, market forecasts, opinion, government announcements with no company, and projects already committed to a site in another state with nothing left to win. When several headlines report the same event, keep the clearest one. Returning few signals, or none, is fine.
+Keep a headline only if it names a specific company and reports something that company did or plans. Leave out share prices, market forecasts, opinion, government announcements with no company, and projects already committed to a site in another state with nothing left to win. A project already in Andhra Pradesh counts when its suppliers or next phase could follow. When several headlines report the same event, keep the clearest one. Returning few signals, or none, is fine.
 
 Urgency:
 - now: the company is choosing a site, partner or supplier in India, or opened a tender, and a call this week could matter

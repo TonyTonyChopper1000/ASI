@@ -1,7 +1,8 @@
 import { expect, it, vi } from 'vitest'
 import { sectors } from '@/data/sample/sectors'
 import { classify, type Client, type Finding } from './classify'
-import { parseArticles, type Article } from './gdelt'
+import { deflateRawSync } from 'node:zlib'
+import { fileTimes, parseArticles, unique, unzip, type Article } from './gdelt'
 import { QUERIES } from './queries'
 import { LIMIT, select, toSignals } from './select'
 
@@ -12,12 +13,40 @@ const ids = sectors.map((s) => s.id)
 
 it('has a search for every sector', () => expect(Object.keys(QUERIES).sort()).toEqual([...ids].sort()))
 
-it('reads articles, tidies titles and drops repeats and unsafe links', () => {
-  const raw = (title: string, url: string) => ({ title, url, domain: 'a.example', seendate: '20261224T101500Z' })
-  const body = JSON.stringify({ articles: [raw('Acme , Inc . grows', 'https://a.example/1'), raw('Acme, Inc. grows', 'https://a.example/2'), raw('Bad', 'javascript:alert(1)')] })
-  expect(parseArticles(body)).toEqual([{ title: 'Acme, Inc. grows', url: 'https://a.example/1', outlet: 'a.example', seenAt: '2026-12-24T10:15:00Z' }])
-  expect(parseArticles('{}')).toEqual([])
-  expect(() => parseArticles('Please limit requests')).toThrow('Please limit requests')
+const row = (title: string, { url = 'https://a.example/1', places = '4#Chennai, India#IN#IN25' } = {}) =>
+  ['20261224101500-1', '20261224101500', '1', 'a.example', url, '', '', '', '', places, `<PAGE_TITLE>${title}</PAGE_TITLE>`].join('\t')
+
+it('keeps headlines about India that name a sector and a move', () => {
+  const text = [
+    row('Acme &amp; Co to build chip&#x2013;packaging plant'),
+    row('Acme to build chip plant', { places: '1#France#FR#FR' }),
+    row('Acme chip prices rise'),
+    row('Acme to build a hotel plant'),
+    row('Acme to build chip plant', { url: 'javascript:alert(1)' }),
+  ].join('\n')
+  expect(parseArticles(text)).toEqual([{ title: 'Acme & Co to build chip–packaging plant', url: 'https://a.example/1', outlet: 'a.example', seenAt: '2026-12-24T10:15:00Z' }])
+})
+
+it('keeps one copy of a story printed by many sites', () =>
+  expect(unique([article(1, 'Acme, Inc. plans plant'), article(2, 'Acme Inc plans plant')]).map((a) => a.url)).toEqual(['https://news.example/1']))
+
+it('lists a quarter-hour file for every step of the week', () => {
+  const times = fileTimes(new Date('2026-12-24T10:20:00Z'))
+  expect(times).toHaveLength(672)
+  expect(times.slice(0, 2)).toEqual(['20261224094500', '20261224093000'])
+})
+
+it('reads the file inside a zip and refuses anything else', async () => {
+  const data = deflateRawSync('hello')
+  const local = Buffer.alloc(30)
+  local.writeUInt16LE(3, 26)
+  const entry = Buffer.alloc(46)
+  entry.writeUInt32LE(data.length, 20)
+  const end = Buffer.alloc(22)
+  end.write('PK\x05\x06', 'latin1')
+  end.writeUInt32LE(33 + data.length, 16)
+  await expect(unzip(Buffer.concat([local, Buffer.from('abc'), data, entry, end]))).resolves.toBe('hello')
+  await expect(unzip(Buffer.from('Not found'))).rejects.toThrow('Not a zip')
 })
 
 it('drops findings that the headline does not support', () => {

@@ -1,46 +1,50 @@
-/** Collects news, has Claude pick the investment signals, and writes the file the app reads. */
+/**
+ * Collects a week of news, has Claude pick the investment signals, and writes the file the app reads.
+ *   node radar/update.ts                  collect, pick, write
+ *   node radar/update.ts --collect        only collect, into radar/.cache/articles.json
+ *   node radar/update.ts --picks <file>   write from picks already made for the collected articles, without the API
+ */
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { parseArgs } from 'node:util'
 import Anthropic from '@anthropic-ai/sdk'
 import { sectors } from '../src/data/sample/sectors.ts'
 import type { SignalFeed } from '../src/domain/types.ts'
-import { classify } from './classify.ts'
-import { DAYS, findArticles, type Article } from './gdelt.ts'
-import { QUERIES } from './queries.ts'
+import { classify, Findings } from './classify.ts'
+import { findArticles, type Article } from './gdelt.ts'
 import { select, toSignals } from './select.ts'
 
-const FILE = new URL('../public/data/signals.json', import.meta.url)
-const client = new Anthropic()
-
-const articles = new Map<string, Article>()
-const failed: string[] = []
-for (const { id, name } of sectors) {
-  try {
-    const found = await findArticles(QUERIES[id])
-    found.forEach((a) => articles.set(a.url, a))
-    console.log(`${name}: ${found.length} articles`)
-  } catch (error) {
-    failed.push(id)
-    console.warn(`${name}: search failed. ${error instanceof Error ? error.message : error}`)
-  }
+interface Collected {
+  at: string
+  articles: Article[]
 }
-if (!articles.size) throw new Error('No articles found, so the last radar was kept.')
 
-const list = [...articles.values()]
-const fresh = toSignals(await classify(list, sectors, client), list, sectors.map((s) => s.id))
+const CACHE = new URL('.cache/articles.json', import.meta.url)
+const FEED = new URL('../public/data/signals.json', import.meta.url)
+const { collect, picks } = parseArgs({ options: { collect: { type: 'boolean' }, picks: { type: 'string' } } }).values
 
-// A sector whose search failed keeps its recent signals from the last run.
-const previous: SignalFeed = await readFile(FILE, 'utf8').then(JSON.parse).catch((error) => {
-  if (error.code === 'ENOENT') return { updatedAt: null, signals: [] }
-  throw error
-})
-const oldest = new Date(Date.now() - DAYS * 86_400_000).toISOString()
-const kept = previous.signals.filter((s) => failed.includes(s.sectorId) && (s.seenAt ?? '') > oldest)
+/** Writes beside the file first, so a crash never leaves half of one. */
+async function save(file: URL, data: unknown) {
+  await mkdir(new URL('.', file), { recursive: true })
+  const draft = new URL(`${file.href}.tmp`)
+  await writeFile(draft, JSON.stringify(data, null, 2) + '\n')
+  await rename(draft, file)
+}
 
-const signals = select([...fresh, ...kept])
-if (!signals.length) throw new Error('No signals found, so the last radar was kept.')
-const feed: SignalFeed = { updatedAt: new Date().toISOString(), signals }
-await mkdir(new URL('.', FILE), { recursive: true })
-const draft = new URL('signals.json.tmp', FILE)
-await writeFile(draft, JSON.stringify(feed, null, 2) + '\n')
-await rename(draft, FILE)
-console.log(`${signals.length} signals from ${list.length} articles${failed.length ? `. Not refreshed: ${failed.join(', ')}` : ''}`)
+async function gather(): Promise<Collected> {
+  console.log('Reading a week of news. This takes a minute or more.')
+  const collected = { at: new Date().toISOString(), articles: await findArticles() }
+  if (!collected.articles.length) throw new Error('No articles found, so the last radar was kept.')
+  await save(CACHE, collected)
+  console.log(`${collected.articles.length} headlines to choose from`)
+  return collected
+}
+
+const { at, articles }: Collected = picks ? JSON.parse(await readFile(CACHE, 'utf8')) : await gather()
+if (!collect) {
+  const findings = picks ? Findings.parse(JSON.parse(await readFile(picks, 'utf8'))).signals : await classify(articles, sectors, new Anthropic())
+  const signals = select(toSignals(findings, articles, sectors.map((s) => s.id)))
+  if (!signals.length) throw new Error('No signals found, so the last radar was kept.')
+  const feed: SignalFeed = { updatedAt: at, signals }
+  await save(FEED, feed)
+  console.log(`${signals.length} signals on the radar`)
+}

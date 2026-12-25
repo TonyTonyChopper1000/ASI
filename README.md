@@ -50,9 +50,13 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 npm run radar
 ```
 
-This searches the last 14 days of news through GDELT for each sector, asks Claude to pick the investment signals, and writes `public/data/signals.json`, which the app shows in place of the samples. It takes a minute or more, because GDELT allows one search every five seconds. Rebuild and deploy afterwards. Until the file exists the radar shows sample data, and says so.
+This reads the last seven days of English news from GDELT's open files, keeps headlines that mention India, one of the sectors and an investment move, and has Claude pick the signals. It writes `public/data/signals.json`, which the app shows in place of the samples. It downloads about 2 GB and keeps none of it. Rebuild and deploy afterwards. Without the file the radar shows sample data, and says so.
 
-Claude sees headlines only. The link, outlet and date come from the article, and a company that is not in the headline is dropped. The searches are in `radar/queries.ts`, the rules for urgency in `radar/classify.ts`.
+The radar does not refresh by itself. Run the job again for newer news. If it fails, the last radar stays.
+
+To choose signals without an API key, run `npm run radar -- --collect`, write the picks in the shape of `Findings` in `radar/classify.ts`, and run `npm run radar -- --picks picks.json`. An article's number is its place in `radar/.cache/articles.json`, counting from 1.
+
+Only headlines are read. The link, outlet and date come from the article, and a company that is not in the headline is dropped. The words searched for are in `radar/queries.ts`, the rules for urgency in `radar/classify.ts`.
 
 ## Add more live intelligence
 
