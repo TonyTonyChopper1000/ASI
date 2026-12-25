@@ -3,9 +3,9 @@ import { useFriday, type Phase } from '../store'
 import { startOrb, type Engine, type Mood } from './engine'
 
 const moodFor = (phase: Phase, docked: boolean): Mood => {
-  if (docked) return { morph: 1, wake: 1, spin: phase === 'speaking' ? 0.9 : 0.35 }
-  if (phase === 'thinking') return { morph: 1, wake: 1, spin: 1.7 }
-  return { morph: 0, wake: phase === 'asleep' ? 0 : 1, spin: 0.4 }
+  if (phase === 'thinking') return { busy: 1, wake: 1, spin: 2.6 }
+  if (docked) return { busy: phase === 'speaking' ? 0.35 : 0, wake: 1, spin: 0.25 }
+  return { busy: phase === 'listening' ? 0.2 : 0, wake: phase === 'asleep' ? 0 : 1, spin: 0.12 }
 }
 
 /** Friday's body. One canvas for the whole visit, so she travels between screens instead of being redrawn. */

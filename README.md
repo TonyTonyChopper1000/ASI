@@ -5,8 +5,8 @@ A voice assistant for the Government of Andhra Pradesh. Ask a question by speaki
 1. **Asleep.** The glass bubble waits. One tap wakes it, which browsers also require before a page may speak.
 2. **Greeting.** Friday says hello and offers seven questions.
 3. **Listening.** The bubble moves with each word.
-4. **Thinking.** The glass burns away into the amber core.
-5. **Report.** The core moves to the corner, the answer is spoken, and the evidence fills the screen.
+4. **Thinking.** The bubble spins and stirs.
+5. **Report.** The bubble moves to the corner, the answer is spoken, and the evidence fills the screen.
 6. **Again.** Tapping Friday returns to the start, listening.
 
 ## Run it

@@ -1,12 +1,13 @@
-/* The bubble: a dark glass sphere with an iridescent skin inside a loose silver shell. */
-export const BUBBLE_VERTEX = `#version 300 es
+/* The bubble: colour held at the rim of a black glass sphere, one bright fold across it, inside a faceted silver shell. */
+export const VERTEX = `#version 300 es
 in vec2 corner; out vec2 p;
 void main(){ p = corner; gl_Position = vec4(corner, 0., 1.); }`
 
-export const BUBBLE_FRAGMENT = `#version 300 es
+export const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 p; out vec4 color;
-uniform float time, morph, level, wake;
+/* spin: turns so far. busy: 0 at rest, 1 while thinking. level: the last word, fading. */
+uniform float time, spin, busy, level, wake;
 
 vec4 perm(vec4 x){ return mod((x*34.+1.)*x, 289.); }
 float noise(vec3 v){
@@ -28,91 +29,59 @@ float noise(vec3 v){
   return 42.*dot(m*m, vec4(dot(g0*n.x,x0), dot(g1*n.y,x1), dot(g2*n.z,x2), dot(g3*n.w,x3)));
 }
 mat2 turn(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+/* Where the fold crosses the sphere at each height: an S that breathes. */
+float bend(float y, float t){ return -.34 - .27*sin(y*2.7 + .55 + .35*sin(t*.9)) + .07*sin(y*5.2 - t*1.4) + .1*busy*sin(y*4. + t*3.); }
+vec3 skin(float a, float t){
+  vec3 blue = vec3(.03,.22,1.), violet = vec3(.56,.27,1.), cyan = vec3(.13,.66,1.);
+  vec3 c = mix(blue, violet, smoothstep(-.35, .45, sin(a*2. + .9 + .5*sin(t*.6))));
+  return mix(c, cyan, .75*smoothstep(.35, .95, sin(a*3. - 1.1 - t*.35)));
+}
 
 void main(){
-  vec2 u = p / (1. + morph*.3);
-  float r = length(u);
-  vec2 dir = u / max(r, 1e-4);
-  float t = time*.32, beat = level*.055;
-  float inner = .575 + .018*noise(vec3(dir*1.1, t)) + beat*.5;
-  float outer = .675 + .038*noise(vec3(dir*1.5, t*.8 + 4.)) + .012*noise(vec3(dir*3.2, t*1.3)) + beat;
+  float t = time*.5, stir = 1. + busy*.9;
+  float r = length(p); vec2 dir = p/max(r, 1e-4);
+  vec2 spun = turn(-spin)*dir;
+  float inner = .565 + .02*stir*noise(vec3(spun*1.5, t*.7)) + level*.03;
+  float outer = .66 + .04*stir*noise(vec3(spun*1.35, t*.6 + 4.)) + .004*noise(vec3(spun*3., t*.8 + 8.)) + level*.05;
   vec3 c = vec3(0.);
 
-  if (r < inner) {
-    vec2 q = u/inner; float z = sqrt(max(0., 1. - dot(q,q)));
-    vec3 n = vec3(q, z);
-    n.xz *= turn(t*.7); n.xy *= turn(t*.35);
-    vec3 w = n + .55*vec3(noise(n*1.05 + t), noise(n*1.05 - t + 7.), noise(n*1.05 + 13.));
-    float rim = pow(1. - z, 1.7), hue = noise(w*.95 + 3.), veil = noise(w*.8 - t*.6 + 9.);
-    vec3 skin = mix(vec3(.04,.26,1.), vec3(.46,.24,1.), smoothstep(-.35, .45, hue));
-    skin = mix(skin, vec3(.16,.72,1.), smoothstep(.3, .85, noise(w*1.3 + 21.)));
-    skin = mix(skin, vec3(1.,.33,.42), smoothstep(.3, .75, noise(w*.95 - 17.)));
-    c += skin*(rim*1.45 + .75*smoothstep(.12, .95, veil)*(.35 + rim));
-    float fold = pow(1. - abs(noise(w*.5 + 31.)), 20.);
-    c += vec3(.86,.93,1.)*fold*smoothstep(-.25,.5,veil)*(.12 + 1.05*smoothstep(.08,.6,rim));
-    c += vec3(.7,.8,1.)*pow(max(0., dot(normalize(vec3(q, z)), normalize(vec3(-.5,.62,.6)))), 38.)*.35;
-  }
-  if (r < outer) {
-    vec2 q = u/outer; float z = sqrt(max(0., 1. - dot(q,q))), rim = pow(1. - z, 3.);
-    float chrome = noise(vec3(q*1.7, t*.9 + 2.)), streak = pow(1. - abs(noise(vec3(q*.95, t*.7 + 40.))), 11.);
-    c += vec3(.8,.83,.88)*(rim*(.12 + .8*smoothstep(-.1,.75,chrome)) + streak*smoothstep(.25,.95,r/outer)*.42);
-  }
-  c *= smoothstep(outer + .004, outer - .006, r);
-  c += vec3(.12,.2,.75)*.2*exp(-max(0., r - outer)*9.)*step(outer, r)*(.6 + level);
-  c *= mix(.62, 1., wake);
+  /* Silver shell: a thin bright edge, smoky facets, black between them. */
+  float across = clamp((r - inner)/(outer - inner), 0., 1.);
+  float facet = noise(vec3(spun*1.45, t*.5 + 20.)), shade = noise(vec3(spun*2.2 + across*.35, t*.55 + 33.));
+  float line = smoothstep(.024, .0, outer - r)*(.18 + .95*smoothstep(-.25, .6, facet));
+  float smoke = smoothstep(-.05, .8, shade)*(.38 + .5*across) + .95*pow(smoothstep(.05, .75, facet), 1.5)*smoothstep(-.1, .9, across);
+  c += vec3(.93,.94,.97)*(line + smoke*.72)*step(inner, r);
 
-  /* Conversion: the glass burns away along a noisy edge. */
-  float grain = .5 + .34*noise(vec3(u*3.2, 5.)) + .16*noise(vec3(u*11., 9.));
-  float edge = morph*1.35 - .18;
-  float burn = exp(-abs(grain - edge)*26.)*step(r, outer)*smoothstep(0.,.08,morph)*smoothstep(1.,.8,morph);
-  c = c*smoothstep(edge - .02, edge + .06, grain) + vec3(1.,.5,.12)*burn*1.3;
+  /* Sphere. */
+  vec2 q = turn(-spin)*p/inner; float d = length(q);
+  float a = atan(q.y, q.x);
+  vec2 flow = q + .12*stir*vec2(noise(vec3(q*1.3, t)), noise(vec3(q*1.3 + 9., t)));
+  float reach = .3 + .15*noise(vec3(spun*1.1, t*.6 + 50.)) + .08*busy + level*.1;
+  float rim = smoothstep(1. - reach*1.55, 1.02, d);
+  vec3 s = skin(a, t)*pow(rim, 1.45)*1.25;
 
-  float l = length(p);
-  c += morph*(vec3(1.,.5,.1)*.42*exp(-l*8.) + vec3(.8,.26,.03)*.13*exp(-l*2.6));
-  c = 1. - exp(-c*1.35);
-  c *= smoothstep(1., .86, l);
-  color = vec4(c, max(c.r, max(c.g, c.b)));
-}`
+  float x = flow.x - bend(flow.y, t), side = step(0., x);
+  float run = smoothstep(1.02, .72, abs(flow.y));
+  float crest = exp(-abs(x)*(x > 0. ? 26. : 70.));
+  float veil = exp(-max(x, 0.)*4.6)*side;
+  float low = smoothstep(.1, -.55, flow.y), foot = smoothstep(-.35, -.85, flow.y);
+  /* Left of the fold the skin is seen through more glass, so it is fuller. */
+  s += skin(a, t)*(1. - side)*.42*smoothstep(.25, .9, d)*smoothstep(-.7, 0., x);
+  s = mix(s, vec3(.5,.66,.98)*.66, veil*(1. - low)*.8);
+  s = mix(s, vec3(1.,.36,.44), exp(-pow((x - .13)*7.5, 2.) - pow((flow.y + .4)*4.4, 2.))*.92);
+  s += vec3(.55,.08,.12)*exp(-pow((x + .17)*8., 2.) - pow((flow.y + .42)*6., 2.))*.5;
+  s += vec3(.95,.98,1.)*crest*(.42 + .5*smoothstep(-.5, .5, sin(flow.y*4. + t)) + .35*low);
+  s += vec3(.9,.95,1.)*foot*exp(-abs(x - .03)*7.)*.8;
+  /* A grey-green breath on the far side. */
+  float mist = exp(-pow((flow.x - .33)*2.7, 2.) - pow((flow.y - .5)*3.6, 2.));
+  s += vec3(.3,.45,.47)*mist*(.75 + .4*noise(vec3(q*1.6, t + 70.)));
+  s += vec3(.45,.75,1.)*smoothstep(.045, 0., 1. - d)*.42;
+  float edge = smoothstep(1.004, .992, d);
+  c = mix(c, s, edge);
 
-/* The core: thousands of glowing dashes on tilted, spinning orbits. */
-export const CORE_VERTEX = `#version 300 es
-in vec2 corner;
-in vec4 orbit;  /* radius, angle, depth, speed */
-in vec4 stroke; /* length, width, direction, brightness */
-in vec4 trait;  /* tilt axis, tilt, seed, heat */
-uniform float spin, time, morph, level;
-out vec2 at; out vec3 tint;
-vec3 tilt(vec3 v, float axis, float amount){
-  vec3 k = vec3(cos(axis), sin(axis), 0.);
-  return v*cos(amount) + cross(k, v)*sin(amount) + k*dot(k, v)*(1. - cos(amount));
-}
-void main(){
-  float seed = trait.z;
-  float born = smoothstep(seed*.45, seed*.45 + .55, morph);
-  float angle = orbit.y + orbit.w*spin + (1. - born)*(1.5 + seed);
-  float rest = orbit.x*(1. + level*.1*sin(angle*5. + time*6. + seed*6.)) + .006*sin(time*2. + seed*40.);
-  float radius = mix(.56 + .1*fract(seed*17.), rest, born);
-  vec3 out3 = vec3(cos(angle), sin(angle), 0.), along = vec3(-sin(angle), cos(angle), 0.);
-  vec3 way = stroke.z < .5 ? along : stroke.z < 1.5 ? out3 : vec3(1., 0., 0.);
-  vec3 centre = vec3(out3.xy*radius, orbit.z);
-  float axis = trait.x + spin*.05, amount = trait.y*(.7 + .3*sin(time*.35 + trait.x));
-  vec3 a = tilt(centre - way*stroke.x*.5, axis, amount), b = tilt(centre + way*stroke.x*.5, axis, amount);
-  vec2 pa = a.xy/(1.35 - a.z*.35)*1.35, pb = b.xy/(1.35 - b.z*.35)*1.35;
-  vec2 d = pb - pa; float len = max(length(d), 1e-4); d /= len;
-  float wide = stroke.y*.0088;
-  vec2 pos = mix(pa, pb, corner.x*.5 + .5) + d*corner.x*wide + vec2(-d.y, d.x)*corner.y*wide;
-  at = vec2(corner.x, corner.y);
-  float flicker = .62 + .38*sin(time*(2. + seed*7.) + seed*90.);
-  tint = mix(vec3(1.,.36,.05), vec3(1.,.8,.32), trait.w)*stroke.w*flicker*born*(1. + level*.6);
-  gl_Position = vec4(pos, 0., 1.);
-}`
-
-export const CORE_FRAGMENT = `#version 300 es
-precision mediump float;
-in vec2 at; in vec3 tint; out vec4 color;
-void main(){
-  float across = exp(-at.y*at.y*22.) + .13*exp(-at.y*at.y*3.5);
-  float fade = smoothstep(1., .35, abs(at.x))*smoothstep(1., .7, abs(at.y));
-  vec3 c = tint*across*fade;
+  c *= smoothstep(outer + .003, outer - .004, r);
+  c += vec3(.16,.2,.85)*exp(-max(0., r - outer)*10.)*step(outer, r)*(.05 + .1*busy + .16*level);
+  c *= mix(.7, 1., wake)*(1. + .12*busy);
+  c = min(c, 1.)*smoothstep(1., .88, r);
   color = vec4(c, max(c.r, max(c.g, c.b)));
 }`

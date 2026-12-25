@@ -10,8 +10,8 @@ import { canListen, listen, speak, type Deaf } from './voice'
 export type Phase = 'asleep' | 'speaking' | 'listening' | 'thinking' | 'ready'
 
 const GREETING = 'Hi, I’m Friday. What would you like to know?'
-/** Long enough for the glass to turn into the core and back into view. */
-const THINKING_MS = 3000
+/** Long enough to see Friday turn the question over. */
+const THINKING_MS = 2200
 
 const DEAF: Record<Deaf, string> = {
   blocked: 'I can’t use the microphone here. Type your question, or pick one.',
