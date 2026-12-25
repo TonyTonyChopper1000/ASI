@@ -1,4 +1,4 @@
-import type { Decision, PublicFigures, Sector, Signal, StalledCommitment } from '@/domain/types'
+import type { Decision, PublicFigures, Sector, SignalFeed, StalledCommitment } from '@/domain/types'
 
 /**
  * Everything the interface needs to know, and the only door it comes through.
@@ -8,7 +8,7 @@ import type { Decision, PublicFigures, Sector, Signal, StalledCommitment } from 
 export interface IntelligenceSource {
   publicFigures(): Promise<PublicFigures>
   sectors(): Promise<Sector[]>
-  signals(): Promise<Signal[]>
+  signals(): Promise<SignalFeed>
   stalledCommitments(): Promise<StalledCommitment[]>
   decisions(): Promise<Decision[]>
 }

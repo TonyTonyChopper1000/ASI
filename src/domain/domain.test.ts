@@ -5,6 +5,7 @@ import { signals } from '@/data/sample/signals'
 import { briefText } from './briefing'
 import { davosCountdown } from './davos'
 import { groundedValueAt } from './outcome'
+import { seenLabel } from './signal'
 
 describe('groundedValueAt', () => {
   it('starts at today and ends at everything promised', () => {
@@ -31,4 +32,10 @@ it('writes a brief that covers the whole half hour', () => {
 
 it('points every signal at an investor in its own sector', () => {
   for (const s of signals) expect(sectors.find((x) => x.id === s.sectorId)?.investors.some((i) => i.id === s.investorId), s.id).toBe(true)
+})
+
+it('dates a live signal from when it was seen', () => {
+  const signal = { ...signals[0], seenAt: '2026-12-20T12:00:00Z' }
+  expect(seenLabel(signal, new Date('2026-12-20T18:00:00Z'))).toBe('Today')
+  expect(seenLabel(signal, new Date('2026-12-23T18:00:00Z'))).toBe('3 days ago')
 })

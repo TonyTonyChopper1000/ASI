@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { investorLabel } from '@/domain/investor'
+import { signalName } from '@/domain/signal'
 import type { Sector, Signal } from '@/domain/types'
 import { placeSignals, polar, RADIUS, RINGS, wedge } from './layout'
 import './radar.css'
@@ -28,7 +28,6 @@ export function RadarChart({ signals, sectors, selectedId, focus, onSelect }: Pr
   const height = compact ? 660 : 624
   const size = compact ? 27 : 17
   const pointed = placed.find((p) => p.signal.id === hover)
-  const investor = pointed && sectors.find((s) => s.id === pointed.signal.sectorId)?.investors.find((i) => i.id === pointed.signal.investorId)
 
   return (
     <div ref={box} className={compact ? 'radar compact' : 'radar'}>
@@ -65,7 +64,7 @@ export function RadarChart({ signals, sectors, selectedId, focus, onSelect }: Pr
             role="button"
             tabIndex={0}
             aria-pressed={s.id === selectedId}
-            aria-label={`Signal ${number}, ${RINGS.find((r) => r.urgency === s.urgency)?.name}: ${s.what}`}
+            aria-label={`Signal ${number}, ${RINGS.find((r) => r.urgency === s.urgency)?.name}: ${signalName(s, sectors)}. ${s.what}`}
             onClick={() => onSelect(s.id)}
             onKeyDown={(e) => {
               if (e.key !== 'Enter' && e.key !== ' ') return
@@ -85,9 +84,9 @@ export function RadarChart({ signals, sectors, selectedId, focus, onSelect }: Pr
         ))}
       </svg>
       {compact && <p className="ring-key">{RINGS.map((r) => <span key={r.urgency} className={`urgency ${r.urgency}`}>{r.name}</span>)}</p>}
-      {pointed && investor && (
+      {pointed && (
         <div className="tooltip" style={{ left: `${Math.min(78, Math.max(22, 50 + (pointed.x / width) * 100))}%`, top: `${50 + ((pointed.y - size - 8) / height) * 100}%` }}>
-          <b>{investorLabel(investor)}</b>
+          <b>{signalName(pointed.signal, sectors)}</b>
           {pointed.signal.what}
         </div>
       )}

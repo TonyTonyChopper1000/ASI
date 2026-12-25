@@ -34,7 +34,7 @@ export default function InvestorsView() {
             <div><dt>Who decides</dt><dd>{decides}</dd></div>
             <div><dt>What they want</dt><dd>{wants}</dd></div>
             <div><dt>What worries them</dt><dd>{worry}</dd></div>
-            <div><dt>Latest signal</dt><dd>{signal ? `${signal.what} (${signal.when.toLowerCase()})` : 'Nothing new this month'}</dd></div>
+            <div><dt>Latest signal</dt><dd>{signal ? `${signal.what} (${signal.when?.toLowerCase()})` : 'None linked to this investor'}</dd></div>
           </dl>
           <p className="actions"><a className="button" href="#meeting">Prepare meeting</a></p>
         </Panel>

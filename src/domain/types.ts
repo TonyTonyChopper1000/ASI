@@ -51,13 +51,25 @@ export type Urgency = 'now' | 'prepare' | 'watch'
 export interface Signal {
   id: string
   sectorId: string
-  investorId: string
   urgency: Urgency
-  when: string
   what: string
-  /** Kind of document it was read in. */
+  /** Kind of document, or outlet, it was read in. */
   source: string
   move: string
+  /** Sample signals point at a sample investor and carry a ready-made date. */
+  investorId?: string
+  when?: string
+  /** Live signals name a real company and link to the article. */
+  company?: string
+  url?: string
+  seenAt?: string
+}
+
+export interface SignalFeed {
+  /** When the news was last read. null for sample signals. */
+  updatedAt: string | null
+  /** Most urgent first. */
+  signals: Signal[]
 }
 
 export interface StalledCommitment {

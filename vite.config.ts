@@ -6,5 +6,5 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  test: { environment: 'node', include: ['{src,radar}/**/*.test.ts'] },
 })

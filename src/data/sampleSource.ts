@@ -8,7 +8,7 @@ import type { IntelligenceSource } from './source'
 export const sampleSource: IntelligenceSource = {
   publicFigures: async () => publicFigures,
   sectors: async () => sectors,
-  signals: async () => signals,
+  signals: async () => ({ updatedAt: null, signals }),
   stalledCommitments: async () => stalledCommitments,
   decisions: async () => decisions,
 }

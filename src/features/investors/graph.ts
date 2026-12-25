@@ -17,7 +17,7 @@ export function buildGraph(sector: Sector, investor: Investor, signal?: Signal):
   const spread = (i: number, count: number) => (i + 0.5) / count
   const { matches } = sector
   const nodes: Node[] = [
-    { id: 'signal', column: 0, y: 0.5, text: signal?.what ?? 'Nothing new this month' },
+    { id: 'signal', column: 0, y: 0.5, text: signal?.what ?? 'No linked signal' },
     { id: 'investor', column: 1, y: 0.5, text: investorLabel(investor) },
     ...matches.flatMap((m, i) => [
       { id: `need-${i}`, column: 2, y: spread(i, matches.length), text: m.need },

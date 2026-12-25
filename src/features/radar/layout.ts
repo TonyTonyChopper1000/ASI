@@ -24,8 +24,10 @@ export function placeSignals(signals: Signal[], sectors: Sector[]) {
     const ring = RINGS.find((r) => r.urgency === signal.urgency)!
     const cell = signals.filter((s) => s.sectorId === signal.sectorId && s.urgency === signal.urgency)
     const { start, size } = wedge(sector, sectors.length)
-    const angle = start + (size * (cell.indexOf(signal) + 0.5)) / cell.length
-    const depth = ring.inner === 0 ? 0.68 : 0.5
+    const at = cell.indexOf(signal)
+    const angle = start + (size * (at + 0.5)) / cell.length
+    // The centre is narrow, so two signals there sit at different depths.
+    const depth = ring.inner > 0 ? 0.5 : cell.length === 1 ? 0.68 : at % 2 ? 0.5 : 0.82
     return [{ signal, number: i + 1, ...polar(ring.inner + (ring.outer - ring.inner) * depth, angle) }]
   })
 }

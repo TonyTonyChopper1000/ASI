@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useSectors, useSignals } from '@/data'
-import { investorLabel } from '@/domain/investor'
+import { useSectors, useSignalFeed } from '@/data'
+import { feedLabel, seenLabel, signalName } from '@/domain/signal'
 import type { Urgency as Level } from '@/domain/types'
 import { SectorPicker } from '@/shared/SectorPicker'
 import { useWorkspace } from '@/shared/store'
@@ -9,13 +9,13 @@ import { RadarChart } from './RadarChart'
 import { SignalCard, Urgency } from './SignalCard'
 
 export default function RadarView() {
-  const signals = useSignals()
+  const feed = useSignalFeed()
+  const { signals } = feed
   const sectors = useSectors()
   const { focus, setFocus, signalId, openSignal } = useWorkspace()
   const [level, setLevel] = useState<Level | null>(null)
   const listed = signals.filter((s) => (!focus || s.sectorId === focus) && (!level || s.urgency === level))
   const selected = signals.find((s) => s.id === signalId) ?? listed.at(0)
-  const investorOf = (sectorId: string, id: string) => sectors.find((s) => s.id === sectorId)?.investors.find((i) => i.id === id)
   return (
     <>
       <div className="page-head">
@@ -33,24 +33,21 @@ export default function RadarView() {
         <section className="panel">{selected ? <SignalCard signal={selected} /> : <p>No signals here yet. Choose another sector or urgency.</p>}</section>
       </div>
       <section className="panel">
-        <div className="panel-head"><h2>{listed.length} signals</h2><span>Sample data</span></div>
+        <div className="panel-head"><h2>{listed.length} signals</h2><span>{feedLabel(feed)}</span></div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>No.</th><th>Urgency</th><th>Investor</th><th>What changed</th><th>Next move</th><th>Seen</th></tr></thead>
+            <thead><tr><th>No.</th><th>Urgency</th><th>Company</th><th>What changed</th><th>Next move</th><th>Seen</th></tr></thead>
             <tbody>
-              {listed.map((s) => {
-                const investor = investorOf(s.sectorId, s.investorId)
-                return (
+              {listed.map((s) => (
                   <tr key={s.id} aria-selected={s === selected}>
                     <td>{signals.indexOf(s) + 1}</td>
                     <td><Urgency of={s} /></td>
-                    <td><button type="button" className="link" onClick={() => openSignal(s.id)}>{investor && investorLabel(investor)}</button></td>
+                    <td><button type="button" className="link" onClick={() => openSignal(s.id)}>{signalName(s, sectors)}</button></td>
                     <td>{s.what}</td>
                     <td>{s.move}</td>
-                    <td>{s.when}</td>
+                    <td>{seenLabel(s, new Date())}</td>
                   </tr>
-                )
-              })}
+              ))}
             </tbody>
           </table>
         </div>

@@ -1,6 +1,6 @@
-import { useDecisions, usePublicFigures, useSectors, useSignals } from '@/data'
+import { useDecisions, usePublicFigures, useSectors, useSignalFeed, useSignals } from '@/data'
 import { davosCountdown } from '@/domain/davos'
-import { investorLabel } from '@/domain/investor'
+import { feedLabel, signalName } from '@/domain/signal'
 import { Pipeline } from '@/features/commitments/Pipeline'
 import { Stalled } from '@/features/commitments/Stalled'
 import { RadarChart } from '@/features/radar/RadarChart'
@@ -21,7 +21,7 @@ export default function OverviewView() {
     <>
       <div className="page-head">
         <div>
-          <h1>{urgent === 0 ? 'Nothing urgent' : urgent === 1 ? '1 investor needs you now' : `${urgent} investors need you now`}</h1>
+          <h1>{urgent === 0 ? 'Nothing urgent' : urgent === 1 ? '1 signal to act on now' : `${urgent} signals to act on now`}</h1>
           <p>{sector ? sector.name : 'All seven priority sectors'}. {davosCountdown(davosOpens, new Date())}.</p>
         </div>
         <div className="controls">
@@ -42,37 +42,34 @@ export default function OverviewView() {
       <div className="tiles">
         {shows('decisions') && <Panel title="Waiting for your word" origin="Sample data"><Decisions /></Panel>}
         {shows('stalled') && <Panel title="Stalled projects" origin="Sample data"><Stalled sectorId={focus} /></Panel>}
-        {shows('map') && <Panel title="Where they would land" origin="Sample signals"><StateMap focus={focus} /></Panel>}
+        {shows('map') && <Panel title="Where they would land" origin="Suggested sites"><StateMap focus={focus} /></Panel>}
       </div>
     </>
   )
 }
 
 function RadarSection() {
-  const signals = useSignals()
+  const feed = useSignalFeed()
+  const { signals } = feed
   const sectors = useSectors()
   const { focus, signalId, openSignal } = useWorkspace()
   const inFocus = signals.filter((s) => !focus || s.sectorId === focus)
   const selected = signals.find((s) => s.id === signalId) ?? inFocus.at(0)
   const next = inFocus.filter((s) => s !== selected).slice(0, 3)
-  const label = (sectorId: string, id: string) => {
-    const investor = sectors.find((s) => s.id === sectorId)?.investors.find((i) => i.id === id)
-    return investor && investorLabel(investor)
-  }
   return (
     <div className="split">
       <RadarChart signals={signals} sectors={sectors} focus={focus} selectedId={selected?.id} onSelect={openSignal} />
       <section className="panel">
-        {selected && <SignalCard signal={selected} />}
+        {selected ? <SignalCard signal={selected} /> : <p>No signals in this sector.</p>}
         <div className="next">
           {next.map((s) => (
             <button key={s.id} type="button" onClick={() => openSignal(s.id)}>
               <span className={`number ${s.urgency}`}>{signals.indexOf(s) + 1}</span>
-              <span><b>{label(s.sectorId, s.investorId)}</b>{s.what}</span>
+              <span><b>{signalName(s, sectors)}</b>{s.what}</span>
             </button>
           ))}
         </div>
-        <p className="origin">Sample data</p>
+        <p className="origin">{feedLabel(feed)}</p>
       </section>
     </div>
   )
