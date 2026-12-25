@@ -1,4 +1,5 @@
 import type { Signal, Urgency } from '../src/domain/types.ts'
+import { plain } from '../src/domain/plain.ts'
 import type { Finding } from './classify.ts'
 import type { Article } from './gdelt.ts'
 
@@ -6,16 +7,15 @@ const ORDER: Urgency[] = ['now', 'prepare', 'watch']
 /** Most signals the radar can show in one sector and ring without crowding. */
 export const LIMIT: Record<Urgency, number> = { now: 2, prepare: 2, watch: 3 }
 
-const plain = (text: string) => ` ${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
-
 /** Turns findings into signals. Link, outlet and date come from the article, never from the model. */
 export function toSignals(findings: Finding[], articles: Article[], sectorIds: string[]): Signal[] {
   return findings.flatMap((f) => {
     const article = articles[f.article - 1]
     if (!article || !sectorIds.includes(f.sectorId)) return []
-    // A company that is not in the headline was made up or misread.
+    // A name that is not in the headline was made up or misread.
     if (!plain(f.company).trim() || !plain(article.title).includes(plain(f.company))) return []
-    return [{ id: article.url, sectorId: f.sectorId, company: f.company, urgency: f.urgency, what: f.what, move: f.move, source: article.outlet, url: article.url, seenAt: article.seenAt }]
+    const links = f.links.filter((l) => plain(l.name).trim() && plain(article.title).includes(plain(l.name))).map(({ country, ...l }) => ({ ...l, ...(country && { country }) }))
+    return [{ id: article.url, sectorId: f.sectorId, company: f.company, urgency: f.urgency, what: f.what, move: f.move, source: article.outlet, url: article.url, seenAt: article.seenAt, ...(links.length && { links }) }]
   })
 }
 

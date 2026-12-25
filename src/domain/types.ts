@@ -65,6 +65,17 @@ export interface Signal {
   company?: string
   url?: string
   seenAt?: string
+  /** Who and what else the headline names. */
+  links?: SignalLink[]
+}
+
+export interface SignalLink {
+  /** What the company does to it, so that company, says and name read as a sentence. */
+  says: string
+  kind: 'organisation' | 'place'
+  name: string
+  /** The country a place is in, when it is not a country itself. */
+  country?: string
 }
 
 export interface SignalFeed {
@@ -92,7 +103,33 @@ export interface Decision {
   approvedLabel: string
 }
 
-export type ReportId = 'radar' | 'investors' | 'ceo' | 'match' | 'meeting' | 'mou' | 'leadership'
+export type NodeKind = 'organisation' | 'place' | 'sector' | 'document' | 'rule' | 'person' | 'decision' | 'risk'
+
+export interface GraphNode {
+  id: string
+  kind: NodeKind
+  name: string
+  /** A shorter name people use for it. */
+  aka?: string
+}
+
+/** One connection. From, says and to read as a sentence. */
+export interface GraphLink {
+  from: string
+  to: string
+  says: string
+  /** Live news, or one of the two samples. */
+  view: 'news' | 'company' | 'deals'
+  /** Where it was read. */
+  source?: { label: string; url?: string; seenAt?: string }
+}
+
+export interface KnowledgeGraph {
+  nodes: GraphNode[]
+  links: GraphLink[]
+}
+
+export type ReportId = 'radar' | 'graph' | 'investors' | 'ceo' | 'match' | 'meeting' | 'mou' | 'leadership'
 
 /** What the conversation is about so far, so "prepare me for the meeting" knows which one. */
 export interface Topic {
@@ -103,6 +140,8 @@ export interface Topic {
 export interface Answer extends Topic {
   /** The report that shows it, or null when the question was not understood. */
   report: ReportId | null
+  /** Points of the graph it is about: one, or two to join. */
+  nodeIds?: string[]
   /** Said aloud and shown above the report. */
   say: string
 }

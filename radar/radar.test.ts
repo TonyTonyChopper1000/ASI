@@ -7,7 +7,7 @@ import { QUERIES } from './queries'
 import { LIMIT, select, toSignals } from './select'
 
 const article = (n: number, title: string): Article => ({ title, url: `https://news.example/${n}`, outlet: 'news.example', seenAt: `2026-12-${10 + n}T00:00:00Z` })
-const finding = (f: Partial<Finding>): Finding => ({ article: 1, company: 'Acme', sectorId: 'chips', urgency: 'now', what: 'Seeks a site', move: 'Call', ...f })
+const finding = (f: Partial<Finding>): Finding => ({ article: 1, company: 'Acme', sectorId: 'chips', urgency: 'now', what: 'Seeks a site', move: 'Call', links: [], ...f })
 const articles = [article(1, 'Acme seeks India chip site'), article(2, 'Beta Corp. plans plant')]
 const ids = sectors.map((s) => s.id)
 
@@ -51,6 +51,8 @@ it('reads the file inside a zip and refuses anything else', async () => {
 it('drops findings that the headline does not support', () => {
   const kept = toSignals([finding({}), finding({ company: 'Gamma' }), finding({ article: 9 }), finding({ sectorId: 'none' }), finding({ article: 2, company: 'Beta Corp' })], articles, ids)
   expect(kept.map((s) => s.company)).toEqual(['Acme', 'Beta Corp'])
+  const [linked] = toSignals([finding({ links: [{ says: 'seeks a site in', kind: 'place', name: 'India', country: null }, { says: 'works with', kind: 'organisation', name: 'Gamma', country: null }] })], articles, ids)
+  expect(linked.links).toEqual([{ says: 'seeks a site in', kind: 'place', name: 'India' }])
   expect(kept[0]).toMatchObject({ url: articles[0].url, source: 'news.example', seenAt: articles[0].seenAt })
 })
 

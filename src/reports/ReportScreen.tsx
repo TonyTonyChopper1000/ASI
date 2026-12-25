@@ -8,6 +8,7 @@ import { Caption } from '@/friday/Caption'
 import { useFriday, useInvestor } from '@/friday/store'
 import { Boundary } from '@/shared/Boundary'
 import { REPORTS } from '.'
+import { FindNode } from './knowledge/FindNode'
 import { Sources } from './Sources'
 
 /** Every report reads the same way: the question, the answer in one breath, the evidence, then what to ask next. */
@@ -21,7 +22,7 @@ export function ReportScreen({ report }: { report: ReportId }) {
   }, [report])
   const question = questionFor(report)
   return (
-    <div className="report">
+    <div className={`report ${report}-screen`}>
       <header>
         <div className="answer">
           <p>{heard || question.ask}</p>
@@ -29,7 +30,7 @@ export function ReportScreen({ report }: { report: ReportId }) {
         </div>
         <div className="tools">
           <AskBox />
-          <Boundary>{scope === 'sector' ? <SectorPicker /> : <InvestorPicker />}</Boundary>
+          <Boundary>{{ sector: <SectorPicker />, investor: <InvestorPicker />, graph: <FindNode /> }[scope]}</Boundary>
         </div>
       </header>
       <main>

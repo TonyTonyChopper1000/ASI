@@ -4,6 +4,7 @@ import type { ReportId, Sector } from './types'
 
 const WORDS: Record<ReportId, RegExp[]> = {
   radar: [/\b(chang\w*|happen\w*|new|news|latest|signals?|radar|opportunit\w*)\b/g, /\b(this week|going on)\b/g],
+  graph: [/\b(connect\w*|connections?|link\w*|relat\w*|graph|network|path|between)\b/g, /\bhow (is|are)\b/g],
   investors: [/\b(investors?|compan(y|ies)|firms?|fund|rank\w*|best|target)\b/g, /\b(meet|call|approach|contact) first\b/g, /\bwho (should|do|can)\b/g],
   ceo: [/\b(ceo|chief executive|chairman|chairperson|founder|boss|decides?|worr(y|ies|ied)|concerns?)\b/g, /\bwhat (does|do|did) .*\b(want|care)\b/g],
   match: [/\b(why|right|match\w*|fit|fits|choose|suit\w*|offer|advantage)\b/g],
