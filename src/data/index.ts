@@ -9,6 +9,9 @@ const source: IntelligenceSource = {
 }
 
 /* Components using these suspend while loading; <Boundary> shows the waiting and failed states. */
+/** Asks through the source so an answer and its report always share the same data. */
+export const ask: IntelligenceSource['ask'] = (question, topic) => source.ask(question, topic)
+
 export const usePublicFigures = () => useSuspenseQuery({ queryKey: ['public-figures'], queryFn: source.publicFigures }).data
 export const useSectors = () => useSuspenseQuery({ queryKey: ['sectors'], queryFn: source.sectors }).data
 export const useSignalFeed = () => useSuspenseQuery({ queryKey: ['signals'], queryFn: source.signals }).data

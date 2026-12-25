@@ -1,5 +1,4 @@
 import { usePublicFigures } from '@/data'
-import './commitments.css'
 
 /** All proposals as one bar, split by how far they have come. */
 export function Pipeline() {

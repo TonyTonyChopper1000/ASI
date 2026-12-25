@@ -19,7 +19,7 @@ export function StateMap({ focus }: { focus: string | null }) {
   const sectors = useSectors()
   const signals = useSignals()
   return (
-    <svg className="map" viewBox="-10 0 850 690" role="img" aria-label={sectors.map((s) => `${s.place}: ${signals.filter((x) => x.sectorId === s.id).length} signals`).join(', ')}>
+    <svg className="map" viewBox="-10 0 850 725" role="img" aria-label={sectors.map((s) => `${s.place}: ${signals.filter((x) => x.sectorId === s.id).length} signals`).join(', ')}>
       {TOWNS.map(([name, lon, lat]) => <circle key={name} cx={at(lon, lat).x} cy={at(lon, lat).y} r="7" className="town" />)}
       {sectors.map((s) => {
         const town = TOWNS.find(([name]) => name === s.place)

@@ -1,4 +1,4 @@
-import type { Decision, PublicFigures, Sector, SignalFeed, StalledCommitment } from '@/domain/types'
+import type { Answer, Decision, PublicFigures, Sector, SignalFeed, StalledCommitment, Topic } from '@/domain/types'
 
 /**
  * Everything the interface needs to know, and the only door it comes through.
@@ -11,4 +11,6 @@ export interface IntelligenceSource {
   signals(): Promise<SignalFeed>
   stalledCommitments(): Promise<StalledCommitment[]>
   decisions(): Promise<Decision[]>
+  /** Answers a spoken or typed question: which report to open and what Friday says. Your own intelligence goes here. */
+  ask(question: string, topic: Topic): Promise<Answer>
 }

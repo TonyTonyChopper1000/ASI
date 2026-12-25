@@ -12,7 +12,7 @@ export function EvidenceGraph({ sector, investor, signal }: { sector: Sector; in
   const lit = pointed ? connected(pointed, edges) : null
   const find = (id: string) => nodes.find((n) => n.id === id)!
   return (
-    <div className="graph-wrap" tabIndex={0} role="group" aria-label="Reasoning from signal to proposal. Scrolls sideways on small screens.">
+    <div className="graph-wrap" role="group" aria-label="Reasoning from signal to proposal">
       <div className="graph-columns" aria-hidden="true">{COLUMNS.map((c, i) => <span key={c} style={{ left: `${i * STEP}%`, width: `${NODE}%` }}>{c}</span>)}</div>
       <div className="graph" onPointerLeave={() => setPointed(null)}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { signalName } from '@/domain/signal'
 import type { Sector, Signal } from '@/domain/types'
 import { placeSignals, polar, RADIUS, RINGS, wedge } from './layout'
-import './radar.css'
 
 interface Props {
   signals: Signal[]

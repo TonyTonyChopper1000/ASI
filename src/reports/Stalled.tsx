@@ -1,7 +1,7 @@
 import { useStalledCommitments } from '@/data'
 
-export function Stalled({ sectorId }: { sectorId: string | null }) {
-  const rows = useStalledCommitments().filter((s) => !sectorId || s.sectorId === sectorId).sort((a, b) => b.daysStuck - a.daysStuck)
+export function Stalled({ sectorId, limit }: { sectorId: string | null; limit?: number }) {
+  const rows = useStalledCommitments().filter((s) => !sectorId || s.sectorId === sectorId).sort((a, b) => b.daysStuck - a.daysStuck).slice(0, limit)
   if (!rows.length) return <p>Nothing is stalled in this sector.</p>
   return (
     <ul className="list">

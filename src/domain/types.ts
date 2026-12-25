@@ -90,3 +90,18 @@ export interface Decision {
   town: string
   approvedLabel: string
 }
+
+export type ReportId = 'radar' | 'investors' | 'ceo' | 'match' | 'meeting' | 'mou' | 'leadership'
+
+/** What the conversation is about so far, so "prepare me for the meeting" knows which one. */
+export interface Topic {
+  sectorId: string | null
+  investorId: string | null
+}
+
+export interface Answer extends Topic {
+  /** The report that shows it, or null when the question was not understood. */
+  report: ReportId | null
+  /** Said aloud and shown above the report. */
+  say: string
+}
