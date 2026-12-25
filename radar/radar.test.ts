@@ -13,18 +13,17 @@ const ids = sectors.map((s) => s.id)
 
 it('has a search for every sector', () => expect(Object.keys(QUERIES).sort()).toEqual([...ids].sort()))
 
-const row = (title: string, { url = 'https://a.example/1', places = '4#Chennai, India#IN#IN25' } = {}) =>
-  ['20261224101500-1', '20261224101500', '1', 'a.example', url, '', '', '', '', places, `<PAGE_TITLE>${title}</PAGE_TITLE>`].join('\t')
+const row = (title: string, url = 'https://a.example/1') => ['20261224101500-1', '20261224101500', '1', 'a.example', url, '', `<PAGE_TITLE>${title}</PAGE_TITLE>`].join('\t')
 
-it('keeps headlines about India that name a sector and a move', () => {
+it('keeps headlines that name a sector, a move and what it is about', () => {
   const text = [
-    row('Acme &amp; Co to build chip&#x2013;packaging plant'),
-    row('Acme to build chip plant', { places: '1#France#FR#FR' }),
+    row('Acme &amp; Co to build chip&#x2013;packaging plant in Chile'),
     row('Acme chip prices rise'),
-    row('Acme to build a hotel plant'),
-    row('Acme to build chip plant', { url: 'javascript:alert(1)' }),
+    row('Acme to build a hotel campus'),
+    row('Chip packaging plant market size to reach $9 billion as Acme plans'),
+    row('Acme to build chip plant', 'javascript:alert(1)'),
   ].join('\n')
-  expect(parseArticles(text)).toEqual([{ title: 'Acme & Co to build chip–packaging plant', url: 'https://a.example/1', outlet: 'a.example', seenAt: '2026-12-24T10:15:00Z' }])
+  expect(parseArticles(text)).toEqual([{ title: 'Acme & Co to build chip–packaging plant in Chile', url: 'https://a.example/1', outlet: 'a.example', seenAt: '2026-12-24T10:15:00Z' }])
 })
 
 it('keeps one copy of a story printed by many sites', () =>

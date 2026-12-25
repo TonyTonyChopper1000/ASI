@@ -1,14 +1,14 @@
-import { useDecisions, usePublicFigures } from '@/data'
+import { useDecisions, usePortfolio } from '@/data'
 import { davosCountdown } from '@/domain/davos'
 import { useFriday } from '@/friday/store'
 import { Block } from './Block'
 import { Stalled } from './Stalled'
-import { StateMap } from './StateMap'
+import { WorldMap } from './WorldMap'
 
 /** Decisions first and largest: they are the only thing here that only this reader can do. */
 export default function LeadershipReport() {
   const { sectorId, approved, toggleApproved } = useFriday()
-  const f = usePublicFigures()
+  const f = usePortfolio()
   const waiting = useDecisions().filter((d) => !sectorId || d.sectorId === sectorId)
   return (
     <div className="leadership-report">
@@ -27,11 +27,11 @@ export default function LeadershipReport() {
           </ol>
         ) : <p>No decisions are waiting in this sector.</p>}
       </Block>
-      <Block title="Where they would land" origin="Suggested sites" className="where"><StateMap focus={sectorId} /></Block>
+      <Block title="Where to land them" origin="Suggested sites, sample data" className="where"><WorldMap focus={sectorId} /></Block>
       <Block title="Longest waits" origin="Sample data"><Stalled sectorId={sectorId} limit={2} /></Block>
-      <Block title="The state so far" origin="All sectors, November 2026" className="totals">
-        <p><b>{f.grounded}</b> of {f.proposals} projects are being built</p>
-        <p><b>₹{f.groundedValue}</b> of {f.promisedValue} lakh crore</p>
+      <Block title="The portfolio so far" origin="Sample data, all sectors" className="totals">
+        <p><b>{f.grounded}</b> of {f.proposals} deals are being built</p>
+        <p><b>${f.groundedValue}</b> of {f.promisedValue} billion at work</p>
         <p>{davosCountdown(f.davosOpens, new Date())}</p>
       </Block>
     </div>

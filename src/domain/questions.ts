@@ -12,9 +12,9 @@ export const QUESTIONS: Question[] = [
   { report: 'radar', name: 'Opportunity radar', ask: 'What changed this week?' },
   { report: 'investors', name: 'Investor intelligence', ask: 'Which investors should we meet first?' },
   { report: 'ceo', name: 'CEO intelligence', ask: 'What does their chief executive want?' },
-  { report: 'match', name: 'AI matchmaking', ask: 'Why would they choose Andhra Pradesh?' },
+  { report: 'match', name: 'AI matchmaking', ask: 'Why are we the right match?' },
   { report: 'meeting', name: 'Meeting copilot', ask: 'Prepare me for the meeting' },
-  { report: 'mou', name: 'MoU tracker', ask: 'Which projects are stuck?' },
+  { report: 'mou', name: 'MoU tracker', ask: 'Which deals are stuck?' },
   { report: 'leadership', name: 'Leadership dashboard', ask: 'What needs my decision today?' },
 ]
 

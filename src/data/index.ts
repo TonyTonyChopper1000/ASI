@@ -12,9 +12,10 @@ const source: IntelligenceSource = {
 /** Asks through the source so an answer and its report always share the same data. */
 export const ask: IntelligenceSource['ask'] = (question, topic) => source.ask(question, topic)
 
-export const usePublicFigures = () => useSuspenseQuery({ queryKey: ['public-figures'], queryFn: source.publicFigures }).data
+export const usePortfolio = () => useSuspenseQuery({ queryKey: ['portfolio'], queryFn: source.portfolio }).data
 export const useSectors = () => useSuspenseQuery({ queryKey: ['sectors'], queryFn: source.sectors }).data
 export const useSignalFeed = () => useSuspenseQuery({ queryKey: ['signals'], queryFn: source.signals }).data
+export const useInvestorNews = () => useSuspenseQuery({ queryKey: ['investor-news'], queryFn: source.investorNews }).data
 export const useSignals = () => useSignalFeed().signals
 export const useStalledCommitments = () => useSuspenseQuery({ queryKey: ['stalled-commitments'], queryFn: source.stalledCommitments }).data
 export const useDecisions = () => useSuspenseQuery({ queryKey: ['decisions'], queryFn: source.decisions }).data

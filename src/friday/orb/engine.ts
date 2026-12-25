@@ -98,7 +98,9 @@ export function startOrb(canvas: HTMLCanvasElement, first: Mood): Engine | null 
     time += step * pace * (1.35 + 0.35 * now.wake + 1.5 * now.busy + 1.2 * level)
     spin += step * pace * now.spin
 
-    const size = Math.round(Math.min(canvas.clientWidth * Math.min(devicePixelRatio, 2), 1300) * detail) || 1
+    // Small, she is cheap to draw, so only a large bubble gives up sharpness.
+    const full = Math.min(canvas.clientWidth * Math.min(devicePixelRatio, 2), 1300)
+    const size = Math.round(Math.max(full * detail, Math.min(full, 300))) || 1
     if (canvas.width !== size) canvas.width = canvas.height = size
     gl.viewport(0, 0, size, size)
     gl.clearColor(0, 0, 0, 0)

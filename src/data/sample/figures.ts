@@ -1,12 +1,12 @@
-import type { PublicFigures } from '@/domain/types'
+import type { Portfolio } from '@/domain/types'
 
-/** Real: reported in November 2026. Sources are linked in the page footer. */
-export const publicFigures: PublicFigures = {
-  proposals: 714,
-  converted: 526,
-  grounded: 303,
-  promisedValue: 22.6,
-  convertedValue: 17.1,
-  groundedValue: 7.3,
+/** Sample, except the Davos date. */
+export const portfolio: Portfolio = {
+  proposals: 480,
+  converted: 310,
+  grounded: 164,
+  promisedValue: 92,
+  convertedValue: 64,
+  groundedValue: 31,
   davosOpens: '2027-01-18',
 }

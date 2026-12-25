@@ -1,6 +1,6 @@
 import { stalledCommitments } from './sample/commitments'
 import { decisions } from './sample/decisions'
-import { publicFigures } from './sample/figures'
+import { portfolio } from './sample/figures'
 import { sectors } from './sample/sectors'
 import { signals } from './sample/signals'
 import { compose } from '@/domain/answer'
@@ -8,9 +8,10 @@ import { understand } from '@/domain/understand'
 import type { IntelligenceSource } from './source'
 
 export const sampleSource: IntelligenceSource = {
-  publicFigures: async () => publicFigures,
+  portfolio: async () => portfolio,
   sectors: async () => sectors,
   signals: async () => ({ updatedAt: null, signals }),
+  investorNews: async () => signals,
   stalledCommitments: async () => stalledCommitments,
   decisions: async () => decisions,
   async ask(question, topic) {

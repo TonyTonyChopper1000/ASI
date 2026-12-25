@@ -1,4 +1,4 @@
-import type { Answer, Decision, PublicFigures, Sector, SignalFeed, StalledCommitment, Topic } from '@/domain/types'
+import type { Answer, Decision, Portfolio, Sector, Signal, SignalFeed, StalledCommitment, Topic } from '@/domain/types'
 
 /**
  * Everything the interface needs to know, and the only door it comes through.
@@ -6,9 +6,11 @@ import type { Answer, Decision, PublicFigures, Sector, SignalFeed, StalledCommit
  * Methods can move over one at a time: `{ ...sampleSource, signals: () => fetch(...) }`.
  */
 export interface IntelligenceSource {
-  publicFigures(): Promise<PublicFigures>
+  portfolio(): Promise<Portfolio>
   sectors(): Promise<Sector[]>
   signals(): Promise<SignalFeed>
+  /** The latest news about the ranked investors, linked by `investorId`. */
+  investorNews(): Promise<Signal[]>
   stalledCommitments(): Promise<StalledCommitment[]>
   decisions(): Promise<Decision[]>
   /** Answers a spoken or typed question: which report to open and what Friday says. Your own intelligence goes here. */

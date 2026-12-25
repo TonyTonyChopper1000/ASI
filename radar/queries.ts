@@ -8,5 +8,9 @@ export const QUERIES: Record<string, RegExp> = {
   pharma: /\b(pharma\w*|biotech\w*|vaccines?|drug ?makers?|biologics|medical devices?|medtech|cdmo|bulk drugs?)\b/i,
   food: /\b(food (processing|park|processor)|agri ?tech|seafood|shrimp|aquaculture|dairy|cold storage|edible oil|agribusiness|beverages?)\b/i,
 }
-/** A headline must also say that someone is building, buying or partnering. */
-export const MOVE = /\b(invest(s|ing|ment|ments|ed)?|expan(d|ds|ding|sion)|plants?|factory|factories|facility|facilities|partner(s|ed|ship)?|joint venture|jv|mou|to (build|set up|open|acquire)|sets? up|setting up|opens?|scouts?|tender|bids?|plans?|acquires?|raises?|funding|crore|manufactur\w+|sign(s|ed)|hub|launch(es)?)\b/i
+/** A headline must also say that someone is making a move, */
+export const MOVE = /\b((to|will) (build|invest|open|set up|expand|acquire|construct|produce|manufacture|develop|buy)|plans?|planning|eyes|eyeing|seeks?|scouts?|considers?|weighs?|explores?|invests?|breaks ground|tender|bids?|raises?|secures?|selects?|picks?|signs?|partners?|teams up|expands?|acquires?|in talks|withdraws?|scraps?|shelves)\b/i
+/** and name what it is about. */
+export const THING = /\b(plants?|factory|factories|facility|facilities|hub|site|campus|data ?cent(re|er)s?|fabs?|terminal|shipyard|gigafactory|(billion|million|crore|bn)|\d+(bn|m|b)|investment|partnership|joint venture|stake|funding|series [a-e])\b/i
+/** Market reports, share tips and the like. */
+export const NOISE = /\b(market (size|share|report|forecast|outlook|to (reach|grow))|cagr|shares?|stocks?|ipo|dividend|earnings|quarter|q[1-4]|analysts?|price target|lawsuit|police|arrest\w*|killed|attack\w*|strike|opinion|podcast|how to|moratoriums?|council|county|residents?|zoning|ordinance|petition|gov\.?|governor|mayor)\b/i

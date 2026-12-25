@@ -1,6 +1,6 @@
 # Friday, investment intelligence
 
-A voice assistant for the Government of Andhra Pradesh. Ask a question by speaking, typing or tapping. Friday answers aloud and opens a report made for that question. This is the interface, running on sample data.
+Know first. Move first. A voice assistant for investors and innovators anywhere in the world. Ask a question by speaking, typing or tapping. Friday answers aloud and opens a report made for that question. This is the interface, running on sample data apart from the radar.
 
 1. **Asleep.** The glass bubble waits. One tap wakes it, which browsers also require before a page may speak.
 2. **Greeting.** Friday says hello and offers seven questions.
@@ -50,7 +50,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 npm run radar
 ```
 
-This reads the last seven days of English news from GDELT's open files, keeps headlines that mention India, one of the sectors and an investment move, and has Claude pick the signals. It writes `public/data/signals.json`, which the app shows in place of the samples. It downloads about 2 GB and keeps none of it. Rebuild and deploy afterwards. Without the file the radar shows sample data, and says so.
+This reads the last seven days of English news from GDELT's open files, keeps headlines from any country that name one of the sectors and an investment move, and has Claude pick the signals. It writes `public/data/signals.json`, which the app shows in place of the samples. It downloads about 2 GB and keeps none of it. Rebuild and deploy afterwards. Without the file the radar shows sample data, and says so.
 
 The radar does not refresh by itself. Run the job again for newer news. If it fails, the last radar stays.
 
@@ -72,6 +72,6 @@ API keys belong on your server. Anything in this app, including `VITE_` variable
 
 Add its id to `ReportId`, its component to `src/reports/index.ts`, its question to `src/domain/questions.ts` and its sentence to `src/domain/answer.ts`. TypeScript points out anything missed.
 
-## Figures
+## Sample content
 
-`src/data/sample/figures.ts` holds state figures reported in November 2026, with sources at the foot of each report. Everything else in `src/data/sample/` is sample content.
+Everything in `src/data/sample/` is made up, except the Davos date. Replace it to set Friday up for one client: a fund, a company, a city or a country. Sites on the map come from each sector's `place` and need coordinates in `src/domain/world.ts`.

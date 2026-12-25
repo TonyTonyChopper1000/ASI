@@ -8,7 +8,7 @@ export function Landing() {
   if (phase === 'asleep') {
     return (
       <main className="landing">
-        <div className="speech"><h1>Friday</h1><p>Investment intelligence for Andhra Pradesh. Tap to begin.</p></div>
+        <div className="speech"><h1>Know first. Move first.</h1><p>I’m Friday, investment intelligence for the world’s investors and innovators. Tap to begin.</p></div>
       </main>
     )
   }

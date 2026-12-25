@@ -1,4 +1,4 @@
-import { useSignals } from '@/data'
+import { useInvestorNews } from '@/data'
 import { investorLabel } from '@/domain/investor'
 import { useInvestor } from '@/friday/store'
 import { Block } from './Block'
@@ -6,7 +6,7 @@ import { Block } from './Block'
 /** What to know about the person across the table, ending in the sentence to open with. */
 export default function CeoReport() {
   const { sector, investor } = useInvestor()
-  const signal = useSignals().find((s) => s.investorId === investor.id)
+  const signal = useInvestorNews().find((s) => s.investorId === investor.id)
   const { wants, worry, decides, opener } = sector.profile
   return (
     <div className="ceo-report">
