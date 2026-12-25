@@ -1,0 +1,6 @@
+.seeds{width:100%;height:calc(100vh - 130px);max-height:900px;order:2;display:block}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:.2em 0 .3em}
+.big output{font-size:clamp(76px,10vw,156px);line-height:.95;font-weight:800;font-stretch:80%;color:var(--gold)}
+.big span{font-size:22px;font-weight:600}
+.gain{font-size:21px;font-weight:600;min-height:3em}
+@media(max-width:860px){.seeds{order:0;height:min(92vw,56vh)}}

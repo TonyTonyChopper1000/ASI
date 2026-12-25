@@ -1,0 +1,5 @@
+.signals .row{grid-template-columns:6.2em 1fr}
+.signals .row span{font-size:15px}
+.signals b{display:block;line-height:1.3}
+.signals i{display:block;font-style:normal;color:var(--red);font-size:16px}
+@media(max-width:480px){.signals .row{grid-template-columns:1fr}}

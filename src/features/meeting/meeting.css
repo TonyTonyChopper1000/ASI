@@ -1,0 +1,6 @@
+.brief{padding-block:20px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);font-size:15px;margin-bottom:18px}
+.steps button{min-height:44px}
+.steps button[aria-pressed=true]{font-weight:800;color:var(--gold);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.brief .say{font-size:clamp(24px,2.3vw,32px);line-height:1.15;font-weight:700;min-height:3.5em}
+@media(max-width:480px){.steps{font-size:14px}}

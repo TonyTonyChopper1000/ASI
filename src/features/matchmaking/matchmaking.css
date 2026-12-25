@@ -1,0 +1,6 @@
+.pairs h3{font-size:26px;line-height:1.1;margin:16px 0 8px}
+.pairs .row{grid-template-columns:minmax(0,.8fr) 34px minmax(0,1.2fr);align-items:center;border-color:#ffffff40}
+.pairs .row b{font-weight:600}
+.pairs svg{width:34px;height:16px;fill:none;stroke:var(--gold);stroke-width:2.5}
+.pairs p{padding:13px 0;font-size:16px}
+@media(max-width:860px){#match .stage{height:min(64vw,50vh)}}
