@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:53:04.431Z",
+  "updatedAt": "2026-12-28T04:58:49.787Z",
   "signals": [
     {
       "id": "https://www.thehindubusinessline.com/economy/logistics/acme-green-hydrogen-withdraws-52474-crore-thoothukudi-project-surrenders-220-acres-to-voc-port-authority/article71848372.ece",
@@ -26,15 +26,15 @@
       ]
     },
     {
-      "id": "https://www.wfae.org/business/2026-12-22/silfab-solar-seeks-creditor-protection-looks-for-buyer-amid-fort-mill-plant-controversy",
+      "id": "https://www.wrhi.com/2026/12/silfab-solar-seeks-buyer-under-court-protection-fort-mill-plant-stays-open-for-now-221216",
       "sectorId": "energy",
       "company": "Silfab Solar",
       "urgency": "now",
-      "what": "Looks for a buyer while under creditor protection",
+      "what": "Looks for a buyer while under court protection",
       "move": "Request the sale documents",
-      "source": "wfae.org",
-      "url": "https://www.wfae.org/business/2026-12-22/silfab-solar-seeks-creditor-protection-looks-for-buyer-amid-fort-mill-plant-controversy",
-      "seenAt": "2026-12-22T15:15:00Z",
+      "source": "wrhi.com",
+      "url": "https://www.wrhi.com/2026/12/silfab-solar-seeks-buyer-under-court-protection-fort-mill-plant-stays-open-for-now-221216",
+      "seenAt": "2026-12-22T20:45:00Z",
       "links": [
         {
           "says": "has a plant in",
@@ -63,97 +63,45 @@
       ]
     },
     {
-      "id": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
+      "id": "https://ianslive.in/skyroot-aerospace-to-invest-rs-400-crore-in-rocket-manufacturing-campus-in-tirupati--20261225192611",
       "sectorId": "defence",
-      "company": "Lockheed",
-      "urgency": "now",
-      "what": "Eyes C-130J production in India",
-      "move": "Introduce parts makers for the bid",
-      "source": "hindustantimes.com",
-      "url": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
-      "seenAt": "2026-12-20T18:00:00Z",
-      "links": [
-        {
-          "says": "eyes aircraft production in",
-          "kind": "place",
-          "name": "India"
-        },
-        {
-          "says": "hopes to supply",
-          "kind": "organisation",
-          "name": "IAF"
-        }
-      ]
-    },
-    {
-      "id": "https://thezimbabwemail.com/business/varun-beverages-dairibord-takeover-bid-slips-away-nssa-boosts-stake-14-5-percent/",
-      "sectorId": "food",
-      "company": "Varun Beverages",
-      "urgency": "now",
-      "what": "Sees its takeover bid for Dairibord slip away",
-      "move": "Suggest another target in the region",
-      "source": "thezimbabwemail.com",
-      "url": "https://thezimbabwemail.com/business/varun-beverages-dairibord-takeover-bid-slips-away-nssa-boosts-stake-14-5-percent/",
-      "seenAt": "2026-12-20T16:45:00Z",
-      "links": [
-        {
-          "says": "misses its takeover of",
-          "kind": "organisation",
-          "name": "Dairibord"
-        }
-      ]
-    },
-    {
-      "id": "https://gcaptain.com/rheinmetall-eyes-tampa-frigate-shipyard-contingent-on-u-s-navy-selection/",
-      "sectorId": "ports",
-      "company": "Rheinmetall",
-      "urgency": "now",
-      "what": "Eyes a frigate shipyard in Tampa, pending a US Navy choice",
-      "move": "Ask which partners the bid still needs",
-      "source": "gcaptain.com",
-      "url": "https://gcaptain.com/rheinmetall-eyes-tampa-frigate-shipyard-contingent-on-u-s-navy-selection/",
-      "seenAt": "2026-12-19T00:00:00Z",
-      "links": [
-        {
-          "says": "eyes a shipyard in",
-          "kind": "place",
-          "name": "Tampa",
-          "country": "United States"
-        },
-        {
-          "says": "needs to be chosen by",
-          "kind": "organisation",
-          "name": "U.S. Navy"
-        }
-      ]
-    },
-    {
-      "id": "https://technode.com/2026/12/18/xpeng-reportedly-spinning-off-turing-ai-chip-business-to-seek-outside-funding/",
-      "sectorId": "chips",
-      "company": "Xpeng",
-      "urgency": "now",
-      "what": "Reportedly spins off its AI chip unit to seek funding",
-      "move": "Ask for the funding terms",
-      "source": "technode.com",
-      "url": "https://technode.com/2026/12/18/xpeng-reportedly-spinning-off-turing-ai-chip-business-to-seek-outside-funding/",
-      "seenAt": "2026-12-18T17:30:00Z"
-    },
-    {
-      "id": "https://www.afr.com/companies/mining/fortescue-gets-serious-about-building-its-own-pilbara-data-centres-20261225-p61oo1",
-      "sectorId": "ai",
-      "company": "Fortescue",
+      "company": "Skyroot Aerospace",
       "urgency": "prepare",
-      "what": "Eyes a data centre in the Pilbara",
-      "move": "Prepare a power and cooling offer",
-      "source": "afr.com",
-      "url": "https://www.afr.com/companies/mining/fortescue-gets-serious-about-building-its-own-pilbara-data-centres-20261225-p61oo1",
-      "seenAt": "2026-12-24T20:30:00Z",
+      "what": "Invests ₹400 crore in a rocket factory campus in Tirupati",
+      "move": "Offer production equipment or parts",
+      "source": "ianslive.in",
+      "url": "https://ianslive.in/skyroot-aerospace-to-invest-rs-400-crore-in-rocket-manufacturing-campus-in-tirupati--20261225192611",
+      "seenAt": "2026-12-25T14:45:00Z",
       "links": [
         {
-          "says": "eyes a data centre in",
+          "says": "builds a rocket campus in",
           "kind": "place",
-          "name": "Pilbara",
-          "country": "Australia"
+          "name": "Tirupati",
+          "country": "India"
+        }
+      ]
+    },
+    {
+      "id": "https://thenextweb.com/news/xiaomi-calb-99m-investment-catl-battery-share",
+      "sectorId": "energy",
+      "company": "CALB",
+      "urgency": "prepare",
+      "what": "Raises $99.3 million for a 20 GWh battery plant in Xiamen",
+      "move": "Offer equipment or materials for the plant",
+      "source": "thenextweb.com",
+      "url": "https://thenextweb.com/news/xiaomi-calb-99m-investment-catl-battery-share",
+      "seenAt": "2026-12-24T22:30:00Z",
+      "links": [
+        {
+          "says": "raises money from",
+          "kind": "organisation",
+          "name": "Xiaomi"
+        },
+        {
+          "says": "plans a battery plant in",
+          "kind": "place",
+          "name": "Xiamen",
+          "country": "China"
         }
       ]
     },
@@ -163,7 +111,7 @@
       "company": "SK hynix",
       "urgency": "prepare",
       "what": "Plans to invest $10 billion in AI and chips in 2027",
-      "move": "Map the suppliers it will need",
+      "move": "Ask where the money will go first",
       "source": "aa.com.tr",
       "url": "https://aa.com.tr/en/economy/sk-hynix-to-invest-10b-in-ai-semiconductor-sectors-in-2027/4169415",
       "seenAt": "2026-12-24T10:45:00Z"
@@ -173,8 +121,8 @@
       "sectorId": "food",
       "company": "Hocco",
       "urgency": "prepare",
-      "what": "Raises ₹460 crore for factories and a cold chain",
-      "move": "Offer cold-chain equipment or sites",
+      "what": "Raises ₹460 crore to expand factories and its cold chain",
+      "move": "Offer factory or cold chain equipment",
       "source": "livemint.com",
       "url": "https://www.livemint.com/companies/news/hocco-raises-rs-460-crore-from-sofina-how-it-plans-to-expand-manufacturing-distribution-and-cold-chain-network-11798100598604.html",
       "seenAt": "2026-12-24T09:30:00Z",
@@ -210,8 +158,8 @@
       "sectorId": "energy",
       "company": "Synhelion",
       "urgency": "prepare",
-      "what": "Receives $25 million for a synthetic fuel plant",
-      "move": "Ask where the next plant could go",
+      "what": "Receives $25 million for a synthetic fuel demonstration plant in Switzerland",
+      "move": "Offer engineering or a fuel purchase deal",
       "source": "biomassmagazine.com",
       "url": "https://biomassmagazine.com/articles/synhelion-receives-25-million-from-lockheed-martin-to-build-a-synthetic-fuel-demonstration-plant-for-critical-infrastructure-and-defense-in-switzerland",
       "seenAt": "2026-12-23T17:45:00Z",
@@ -220,6 +168,29 @@
           "says": "receives $25 million from",
           "kind": "organisation",
           "name": "Lockheed Martin"
+        },
+        {
+          "says": "builds a fuel plant in",
+          "kind": "place",
+          "name": "Switzerland"
+        }
+      ]
+    },
+    {
+      "id": "https://www.cameroon-concord.com/business/sodepa-601-million-dairy-upgrades-cameroon-milk",
+      "sectorId": "food",
+      "company": "Sodepa",
+      "urgency": "prepare",
+      "what": "Plans dairy upgrades worth CFAF 601.2 million in Cameroon",
+      "move": "Offer dairy equipment",
+      "source": "cameroon-concord.com",
+      "url": "https://www.cameroon-concord.com/business/sodepa-601-million-dairy-upgrades-cameroon-milk",
+      "seenAt": "2026-12-23T17:30:00Z",
+      "links": [
+        {
+          "says": "plans dairy upgrades in",
+          "kind": "place",
+          "name": "Cameroon"
         }
       ]
     },
@@ -228,19 +199,37 @@
       "sectorId": "defence",
       "company": "Amca",
       "urgency": "prepare",
-      "what": "Raises $960 million to make scarce defence parts",
-      "move": "Suggest parts makers to buy",
+      "what": "Raises $960 million to re-engineer hard-to-source defence parts",
+      "move": "Introduce parts makers it could buy or partner with",
       "source": "latimes.com",
       "url": "https://www.latimes.com/b2b/space-tech/story/2026-12-23/amca-raises-960-million-defense-parts",
       "seenAt": "2026-12-23T15:00:00Z"
+    },
+    {
+      "id": "https://gcaptain.com/msc-cruises-finalizes-mega-order-for-four-cruise-ships-at-meyer-werft-eyes-potential-stake-in-shipyard/",
+      "sectorId": "ports",
+      "company": "MSC Cruises",
+      "urgency": "prepare",
+      "what": "Orders four cruise ships and eyes a stake in the shipyard",
+      "move": "Approach as a co-investor or supplier",
+      "source": "gcaptain.com",
+      "url": "https://gcaptain.com/msc-cruises-finalizes-mega-order-for-four-cruise-ships-at-meyer-werft-eyes-potential-stake-in-shipyard/",
+      "seenAt": "2026-12-21T18:15:00Z",
+      "links": [
+        {
+          "says": "orders four ships from",
+          "kind": "organisation",
+          "name": "Meyer Werft"
+        }
+      ]
     },
     {
       "id": "https://www.design-reuse.com/news/202531620-tsmc-announces-plan-to-build-and-operate-an-advanced-semiconductor-fab-in-texas-/",
       "sectorId": "chips",
       "company": "TSMC",
       "urgency": "prepare",
-      "what": "Plans an advanced chip factory in Texas",
-      "move": "Line up suppliers near the site",
+      "what": "Plans to build and run an advanced chip factory in Texas",
+      "move": "Map which suppliers it will need nearby",
       "source": "design-reuse.com",
       "url": "https://www.design-reuse.com/news/202531620-tsmc-announces-plan-to-build-and-operate-an-advanced-semiconductor-fab-in-texas-/",
       "seenAt": "2026-12-21T18:15:00Z",
@@ -254,109 +243,173 @@
       ]
     },
     {
-      "id": "https://gcaptain.com/msc-cruises-finalizes-mega-order-for-four-cruise-ships-at-meyer-werft-eyes-potential-stake-in-shipyard/",
-      "sectorId": "ports",
-      "company": "MSC Cruises",
-      "urgency": "prepare",
-      "what": "Orders four ships and eyes a stake in the shipyard",
-      "move": "Ask who else may join the stake",
-      "source": "gcaptain.com",
-      "url": "https://gcaptain.com/msc-cruises-finalizes-mega-order-for-four-cruise-ships-at-meyer-werft-eyes-potential-stake-in-shipyard/",
-      "seenAt": "2026-12-21T18:15:00Z",
-      "links": [
-        {
-          "says": "orders four ships from",
-          "kind": "organisation",
-          "name": "Meyer Werft"
-        }
-      ]
-    },
-    {
-      "id": "https://compoundsemiconductor.net/article/126232/US_start-up_1AU_raises_325m_for_directed_energy_systems",
-      "sectorId": "defence",
-      "company": "1AU",
-      "urgency": "prepare",
-      "what": "Raises $325 million for directed energy systems",
-      "move": "Ask about its first factory",
-      "source": "compoundsemiconductor.net",
-      "url": "https://compoundsemiconductor.net/article/126232/US_start-up_1AU_raises_325m_for_directed_energy_systems",
-      "seenAt": "2026-12-21T16:30:00Z",
-      "links": [
-        {
-          "says": "is based in",
-          "kind": "place",
-          "name": "US"
-        }
-      ]
-    },
-    {
-      "id": "https://thestatesmanonline.com/seacom-plans-2-billion-subsea-cable-to-boost-african-connectivity/",
+      "id": "https://pravdareport.com/news/world/177858-nxtgen-ai-data-center-expansion-sovereign-cloud/",
       "sectorId": "ai",
-      "company": "Seacom",
+      "company": "NxtGen",
       "urgency": "prepare",
-      "what": "Plans a $2 billion subsea cable for Africa",
-      "move": "Ask which landing points are open",
-      "source": "thestatesmanonline.com",
-      "url": "https://thestatesmanonline.com/seacom-plans-2-billion-subsea-cable-to-boost-african-connectivity/",
-      "seenAt": "2026-12-18T22:15:00Z"
-    },
-    {
-      "id": "https://www.energylivenews.com/2026/12/18/octopus-buys-us-solar-farms-amid-1-5bn-investment-plans/",
-      "sectorId": "energy",
-      "company": "Octopus",
-      "urgency": "prepare",
-      "what": "Buys US solar farms amid £1.5 billion investment plans",
-      "move": "Share solar projects that are for sale",
-      "source": "energylivenews.com",
-      "url": "https://www.energylivenews.com/2026/12/18/octopus-buys-us-solar-farms-amid-1-5bn-investment-plans/",
-      "seenAt": "2026-12-18T16:30:00Z",
+      "what": "Plans six new 100 MW data centre campuses in India",
+      "move": "Offer sites, power or cooling",
+      "source": "pravdareport.com",
+      "url": "https://pravdareport.com/news/world/177858-nxtgen-ai-data-center-expansion-sovereign-cloud/",
+      "seenAt": "2026-12-21T17:15:00Z",
       "links": [
         {
-          "says": "buys solar farms in",
+          "says": "plans six data centre campuses in",
           "kind": "place",
-          "name": "US"
+          "name": "India"
         }
       ]
     },
     {
-      "id": "https://econotimes.com/PAI-Pharma-Plans-44-7-Million-Expansion-in-South-Carolina-1787986",
-      "sectorId": "pharma",
-      "company": "PAI Pharma",
-      "urgency": "prepare",
-      "what": "Plans a $44.7 million expansion in South Carolina",
-      "move": "Offer equipment and contract work",
-      "source": "econotimes.com",
-      "url": "https://econotimes.com/PAI-Pharma-Plans-44-7-Million-Expansion-in-South-Carolina-1787986",
-      "seenAt": "2026-12-18T16:15:00Z",
-      "links": [
-        {
-          "says": "plans to expand in",
-          "kind": "place",
-          "name": "South Carolina",
-          "country": "United States"
-        }
-      ]
-    },
-    {
-      "id": "https://www.investegate.co.uk/announcement/gnw/france-telecom-sa-adr--0oqv/orange-orange-and-morrison-sign-definitive-a-/9944187",
+      "id": "https://cairoscene.com/Business/Khazna-Secures-1-33-Billion-for-UAE-Data-Centre-Projects",
       "sectorId": "ai",
-      "company": "Orange",
+      "company": "Khazna",
+      "urgency": "prepare",
+      "what": "Secures $1.33 billion for data centre projects in the UAE",
+      "move": "Ask which projects still need suppliers",
+      "source": "cairoscene.com",
+      "url": "https://cairoscene.com/Business/Khazna-Secures-1-33-Billion-for-UAE-Data-Centre-Projects",
+      "seenAt": "2026-12-21T13:45:00Z",
+      "links": [
+        {
+          "says": "funds data centres in",
+          "kind": "place",
+          "name": "UAE"
+        }
+      ]
+    },
+    {
+      "id": "https://www.ft.lk/business/OrionStellar-partners-South-Korea-s-EZE-for-Sri-Lanka-s-first-TIA-rated-3-carrier-neutral-AI-Data-Centre/34-802059",
+      "sectorId": "ai",
+      "company": "OrionStellar",
       "urgency": "watch",
-      "what": "Signs a data centre joint venture with Morrison in France",
-      "move": "Ask which sites come first",
-      "source": "investegate.co.uk",
-      "url": "https://www.investegate.co.uk/announcement/gnw/france-telecom-sa-adr--0oqv/orange-orange-and-morrison-sign-definitive-a-/9944187",
+      "what": "Partners with EZE on an AI data centre in Sri Lanka",
+      "move": "Ask who will be the first customers",
+      "source": "ft.lk",
+      "url": "https://www.ft.lk/business/OrionStellar-partners-South-Korea-s-EZE-for-Sri-Lanka-s-first-TIA-rated-3-carrier-neutral-AI-Data-Centre/34-802059",
+      "seenAt": "2026-12-28T03:30:00Z",
+      "links": [
+        {
+          "says": "partners with",
+          "kind": "organisation",
+          "name": "EZE"
+        },
+        {
+          "says": "plans an AI data centre in",
+          "kind": "place",
+          "name": "Sri Lanka"
+        }
+      ]
+    },
+    {
+      "id": "https://www.emsnow.com/qnity-enters-agreement-to-acquire-taiwan-campus-to-meet-accelerating-ai-demand-for-advanced-chips-and-advanced-packaging/",
+      "sectorId": "chips",
+      "company": "Qnity",
+      "urgency": "watch",
+      "what": "Agrees to buy a Taiwan campus to meet demand for AI chips",
+      "move": "Offer equipment for the campus",
+      "source": "emsnow.com",
+      "url": "https://www.emsnow.com/qnity-enters-agreement-to-acquire-taiwan-campus-to-meet-accelerating-ai-demand-for-advanced-chips-and-advanced-packaging/",
+      "seenAt": "2026-12-28T00:30:00Z",
+      "links": [
+        {
+          "says": "buys a campus in",
+          "kind": "place",
+          "name": "Taiwan"
+        }
+      ]
+    },
+    {
+      "id": "https://www.hydrogenfuelnews.com/evonik-signs-renewable-hydrogen-supply-deal-for-rheinfelden-site-as-5-mw-electro/8577370/",
+      "sectorId": "energy",
+      "company": "Evonik",
+      "urgency": "watch",
+      "what": "Signs a renewable hydrogen supply deal for its Rheinfelden site",
+      "move": "Follow the planned 5 MW electrolyser",
+      "source": "hydrogenfuelnews.com",
+      "url": "https://www.hydrogenfuelnews.com/evonik-signs-renewable-hydrogen-supply-deal-for-rheinfelden-site-as-5-mw-electro/8577370/",
+      "seenAt": "2026-12-26T22:15:00Z",
+      "links": [
+        {
+          "says": "signs a hydrogen deal for",
+          "kind": "place",
+          "name": "Rheinfelden",
+          "country": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "https://idrw.org/insidefpv-signs-%E2%82%B950-crore-mou-for-defense-drone-manufacturing-in-gujarat/",
+      "sectorId": "defence",
+      "company": "InsideFPV",
+      "urgency": "watch",
+      "what": "Signs a ₹50 crore agreement to make defence drones in Gujarat",
+      "move": "Offer drone parts",
+      "source": "idrw.org",
+      "url": "https://idrw.org/insidefpv-signs-%E2%82%B950-crore-mou-for-defense-drone-manufacturing-in-gujarat/",
+      "seenAt": "2026-12-26T06:15:00Z",
+      "links": [
+        {
+          "says": "agrees to make drones in",
+          "kind": "place",
+          "name": "Gujarat",
+          "country": "India"
+        }
+      ]
+    },
+    {
+      "id": "https://www.philstar.com/business/2026/12/26/2579088/artico-cold-chain-secures-anchor-tenants-santa-rosa-cold-chain-hub",
+      "sectorId": "food",
+      "company": "Artico Cold Chain",
+      "urgency": "watch",
+      "what": "Signs anchor tenants for its Santa Rosa cold chain hub",
+      "move": "Ask about remaining space",
+      "source": "philstar.com",
+      "url": "https://www.philstar.com/business/2026/12/26/2579088/artico-cold-chain-secures-anchor-tenants-santa-rosa-cold-chain-hub",
+      "seenAt": "2026-12-25T17:00:00Z",
+      "links": [
+        {
+          "says": "has a cold chain hub in",
+          "kind": "place",
+          "name": "Santa Rosa",
+          "country": "Philippines"
+        }
+      ]
+    },
+    {
+      "id": "https://www.afr.com/companies/mining/fortescue-gets-serious-about-building-its-own-pilbara-data-centres-20261225-p61oo1",
+      "sectorId": "ai",
+      "company": "Fortescue",
+      "urgency": "watch",
+      "what": "Eyes a data centre in the Pilbara",
+      "move": "Ask about power and first customers",
+      "source": "afr.com",
+      "url": "https://www.afr.com/companies/mining/fortescue-gets-serious-about-building-its-own-pilbara-data-centres-20261225-p61oo1",
+      "seenAt": "2026-12-24T20:30:00Z",
+      "links": [
+        {
+          "says": "eyes a data centre in",
+          "kind": "place",
+          "name": "Pilbara",
+          "country": "Australia"
+        }
+      ]
+    },
+    {
+      "id": "https://pravdareport.com/news/business/178185-exg-acquisition-gulf-energy-maritime/",
+      "sectorId": "ports",
+      "company": "EXG",
+      "urgency": "watch",
+      "what": "Buys 51% of Gulf Energy Maritime for $875 million",
+      "move": "Ask about fleet plans",
+      "source": "pravdareport.com",
+      "url": "https://pravdareport.com/news/business/178185-exg-acquisition-gulf-energy-maritime/",
       "seenAt": "2026-12-24T14:45:00Z",
       "links": [
         {
-          "says": "signs a data centre venture with",
+          "says": "buys 51% of",
           "kind": "organisation",
-          "name": "Morrison"
-        },
-        {
-          "says": "will build data centres in",
-          "kind": "place",
-          "name": "France"
+          "name": "Gulf Energy Maritime"
         }
       ]
     },
@@ -365,24 +418,24 @@
       "sectorId": "defence",
       "company": "AST SpaceMobile",
       "urgency": "watch",
-      "what": "Wins a satellite partnership with three US carriers",
-      "move": "Track its ground station needs",
+      "what": "Wins a satellite coverage partnership with three US carriers",
+      "move": "Track who supplies its satellites",
       "source": "smallbiztrends.com",
       "url": "https://smallbiztrends.com/att-t-mobile-and-verizon-pick-ast-spacemobile-for-satellite-coverage-partnership/",
       "seenAt": "2026-12-24T13:30:00Z",
       "links": [
         {
-          "says": "signs a satellite partnership with",
+          "says": "will provide satellite coverage for",
           "kind": "organisation",
           "name": "AT&T"
         },
         {
-          "says": "signs a satellite partnership with",
+          "says": "will provide satellite coverage for",
           "kind": "organisation",
           "name": "T-Mobile"
         },
         {
-          "says": "signs a satellite partnership with",
+          "says": "will provide satellite coverage for",
           "kind": "organisation",
           "name": "Verizon"
         }
@@ -393,22 +446,35 @@
       "sectorId": "pharma",
       "company": "Shaily",
       "urgency": "watch",
-      "what": "Chooses Abu Dhabi for its first device factory abroad",
-      "move": "Learn what decided the site",
+      "what": "Chooses Abu Dhabi for its first medical device factory outside India",
+      "move": "Offer equipment for the new factory",
       "source": "timesofoman.com",
       "url": "https://timesofoman.com/article/180780-shaily-selects-abu-dhabi-for-its-first-largest-medical-device-manufacturing-facility-outside-india",
       "seenAt": "2026-12-24T08:15:00Z",
       "links": [
         {
-          "says": "opens a factory in",
+          "says": "chooses a factory site in",
           "kind": "place",
           "name": "Abu Dhabi",
-          "country": "UAE"
-        },
+          "country": "United Arab Emirates"
+        }
+      ]
+    },
+    {
+      "id": "https://www.rttnews.com/3725363/cipher-pharma-cph-to-acquires-u-s-rights-to-acne-drug-azelex-from-almirall-for-30-million.aspx",
+      "sectorId": "pharma",
+      "company": "Cipher Pharma",
+      "urgency": "watch",
+      "what": "Buys US rights to the acne drug Azelex for $30 million",
+      "move": "Show it similar products for sale",
+      "source": "rttnews.com",
+      "url": "https://www.rttnews.com/3725363/cipher-pharma-cph-to-acquires-u-s-rights-to-acne-drug-azelex-from-almirall-for-30-million.aspx",
+      "seenAt": "2026-12-24T06:00:00Z",
+      "links": [
         {
-          "says": "expands beyond",
-          "kind": "place",
-          "name": "India"
+          "says": "buys drug rights from",
+          "kind": "organisation",
+          "name": "Almirall"
         }
       ]
     },
@@ -417,14 +483,14 @@
       "sectorId": "energy",
       "company": "Daewoo E&C",
       "urgency": "watch",
-      "what": "Expands in renewables through a Boryeong partnership",
-      "move": "Ask about overseas plans",
+      "what": "Expands in renewable energy through a Boryeong partnership",
+      "move": "Ask about its next projects",
       "source": "koreaherald.com",
       "url": "https://www.koreaherald.com/article/10979537",
       "seenAt": "2026-12-24T03:00:00Z",
       "links": [
         {
-          "says": "partners with",
+          "says": "expands in renewables with",
           "kind": "place",
           "name": "Boryeong",
           "country": "South Korea"
@@ -432,21 +498,44 @@
       ]
     },
     {
-      "id": "https://cleantechnica.com/2026/12/23/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas/",
-      "sectorId": "energy",
-      "company": "SEG Solar",
+      "id": "https://americanbazaaronline.com/2026/12/23/spacex-plans-250b-nvidia-chip-purchase-in-2027-report-says-495232/",
+      "sectorId": "chips",
+      "company": "SpaceX",
       "urgency": "watch",
-      "what": "Builds a 4 GW solar module factory in Texas",
-      "move": "Offer materials for the line",
-      "source": "cleantechnica.com",
-      "url": "https://cleantechnica.com/2026/12/23/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas/",
-      "seenAt": "2026-12-23T20:30:00Z",
+      "what": "Reportedly plans to buy $250 billion of Nvidia chips in 2027",
+      "move": "Track where the chips will be installed",
+      "source": "americanbazaaronline.com",
+      "url": "https://americanbazaaronline.com/2026/12/23/spacex-plans-250b-nvidia-chip-purchase-in-2027-report-says-495232/",
+      "seenAt": "2026-12-23T21:00:00Z",
       "links": [
         {
-          "says": "builds a solar module factory in",
+          "says": "reportedly plans to buy chips from",
+          "kind": "organisation",
+          "name": "Nvidia"
+        }
+      ]
+    },
+    {
+      "id": "https://portal.sina.com.hk/finance/finance-globenewswire/globenewswire/2026/12/23/2024111/3e-network-ceo-advances-discussions-with-invest-in-finland-and-tightens-mikkeli-ai-data-center-schedule-controls/",
+      "sectorId": "ai",
+      "company": "3E Network",
+      "urgency": "watch",
+      "what": "Advances talks with Invest in Finland on an AI data centre",
+      "move": "Follow the Mikkeli schedule",
+      "source": "sina.com.hk",
+      "url": "https://portal.sina.com.hk/finance/finance-globenewswire/globenewswire/2026/12/23/2024111/3e-network-ceo-advances-discussions-with-invest-in-finland-and-tightens-mikkeli-ai-data-center-schedule-controls/",
+      "seenAt": "2026-12-23T15:15:00Z",
+      "links": [
+        {
+          "says": "is in talks with",
+          "kind": "organisation",
+          "name": "Invest in Finland"
+        },
+        {
+          "says": "plans an AI data centre in",
           "kind": "place",
-          "name": "Texas",
-          "country": "United States"
+          "name": "Mikkeli",
+          "country": "Finland"
         }
       ]
     },
@@ -456,88 +545,33 @@
       "company": "JG Summit",
       "urgency": "watch",
       "what": "Takes a 49% stake in a DHL unit",
-      "move": "Ask about new warehouse needs",
+      "move": "Follow its next logistics deals",
       "source": "bworldonline.com",
       "url": "http://bworldonline.com/corporate/2026/12/22/803022/jg-summit-expands-logistics-business-with-49-stake-in-dhl-unit/",
       "seenAt": "2026-12-23T14:30:00Z",
       "links": [
         {
-          "says": "buys 49% of a unit of",
+          "says": "takes 49% of a unit of",
           "kind": "organisation",
           "name": "DHL"
         }
       ]
     },
     {
-      "id": "https://www.rttnews.com/3725235/qnity-electronics-to-acquire-taiwan-campus-for-38-mln-to-expand-ai-chip-capacity.aspx",
-      "sectorId": "chips",
-      "company": "Qnity Electronics",
+      "id": "https://www.power-technology.com/news/seg-solar-4gw-module-factory-texas/",
+      "sectorId": "energy",
+      "company": "SEG Solar",
       "urgency": "watch",
-      "what": "Buys a campus in Taiwan to grow AI chip capacity",
-      "move": "Follow its hiring",
-      "source": "rttnews.com",
-      "url": "https://www.rttnews.com/3725235/qnity-electronics-to-acquire-taiwan-campus-for-38-mln-to-expand-ai-chip-capacity.aspx",
-      "seenAt": "2026-12-23T13:00:00Z",
+      "what": "Plans to open a 4 GW solar module factory in Texas",
+      "move": "Offer factory automation or materials",
+      "source": "power-technology.com",
+      "url": "https://www.power-technology.com/news/seg-solar-4gw-module-factory-texas/",
+      "seenAt": "2026-12-22T15:30:00Z",
       "links": [
         {
-          "says": "buys a campus in",
+          "says": "plans a solar factory in",
           "kind": "place",
-          "name": "Taiwan"
-        }
-      ]
-    },
-    {
-      "id": "https://www.logisticsmanager.com/mg-acquires-1-36-million-ft%C2%B2-of-logistics-space-in-italy/",
-      "sectorId": "ports",
-      "company": "M&G",
-      "urgency": "watch",
-      "what": "Buys 1.36 million square feet of warehouses in Italy",
-      "move": "Share similar properties",
-      "source": "logisticsmanager.com",
-      "url": "https://www.logisticsmanager.com/mg-acquires-1-36-million-ft%C2%B2-of-logistics-space-in-italy/",
-      "seenAt": "2026-12-23T10:00:00Z",
-      "links": [
-        {
-          "says": "buys warehouses in",
-          "kind": "place",
-          "name": "Italy"
-        }
-      ]
-    },
-    {
-      "id": "https://www.dcvelocity.com/logistics/manufacturing/ge-aerospace-to-build-350-million-engine-factory-in-ohio",
-      "sectorId": "defence",
-      "company": "GE Aerospace",
-      "urgency": "watch",
-      "what": "Builds a $350 million engine factory in Ohio",
-      "move": "Note its supplier needs",
-      "source": "dcvelocity.com",
-      "url": "https://www.dcvelocity.com/logistics/manufacturing/ge-aerospace-to-build-350-million-engine-factory-in-ohio",
-      "seenAt": "2026-12-22T22:45:00Z",
-      "links": [
-        {
-          "says": "builds an engine factory in",
-          "kind": "place",
-          "name": "Ohio",
-          "country": "United States"
-        }
-      ]
-    },
-    {
-      "id": "https://www.areadevelopment.com/newsItems/12-22-2026/coreweave-ellisville-mississippi.shtml",
-      "sectorId": "ai",
-      "company": "CoreWeave",
-      "urgency": "watch",
-      "what": "Plans data centre operations in Ellisville, Mississippi",
-      "move": "Follow its power supply",
-      "source": "areadevelopment.com",
-      "url": "https://www.areadevelopment.com/newsItems/12-22-2026/coreweave-ellisville-mississippi.shtml",
-      "seenAt": "2026-12-22T19:45:00Z",
-      "links": [
-        {
-          "says": "plans data centre operations in",
-          "kind": "place",
-          "name": "Mississippi",
+          "name": "Texas",
           "country": "United States"
         }
       ]
@@ -547,8 +581,8 @@
       "sectorId": "pharma",
       "company": "Amgen",
       "urgency": "watch",
-      "what": "Signs a $7.1 billion drug collaboration with Soufflé",
-      "move": "Look for similar young firms",
+      "what": "Signs a $7.1 billion siRNA drug collaboration",
+      "move": "Look for similar early-stage partners",
       "source": "zenopa.com",
       "url": "https://zenopa.com/news/amgen-and-souffle-sign-7-1bn-sirna-collaboration",
       "seenAt": "2026-12-22T14:15:00Z",
@@ -561,41 +595,18 @@
       ]
     },
     {
-      "id": "https://www.poweronline.com/doc/acwa-and-pln-sign-year-power-purchase-agreement-for-the-mwac-kedungombo-floating-solar-plant-in-central-java-indonesia-0001",
-      "sectorId": "energy",
-      "company": "Acwa",
-      "urgency": "watch",
-      "what": "Signs a 25-year floating solar contract in Indonesia",
-      "move": "Track its next tender",
-      "source": "poweronline.com",
-      "url": "https://www.poweronline.com/doc/acwa-and-pln-sign-year-power-purchase-agreement-for-the-mwac-kedungombo-floating-solar-plant-in-central-java-indonesia-0001",
-      "seenAt": "2026-12-22T12:00:00Z",
-      "links": [
-        {
-          "says": "signs a power contract with",
-          "kind": "organisation",
-          "name": "PLN"
-        },
-        {
-          "says": "will run floating solar in",
-          "kind": "place",
-          "name": "Indonesia"
-        }
-      ]
-    },
-    {
       "id": "https://www.undercurrentnews.com/2026/12/22/cooke-profand-investments-caught-up-in-e50m-greek-aquaculture-planning-impasse/",
       "sectorId": "food",
       "company": "Cooke",
       "urgency": "watch",
-      "what": "Is caught in a fish farm planning delay in Greece",
-      "move": "Watch for sites it may sell",
+      "what": "Is caught in a €50 million fish farm planning impasse in Greece",
+      "move": "Watch for the planning decision",
       "source": "undercurrentnews.com",
       "url": "https://www.undercurrentnews.com/2026/12/22/cooke-profand-investments-caught-up-in-e50m-greek-aquaculture-planning-impasse/",
       "seenAt": "2026-12-22T11:30:00Z",
       "links": [
         {
-          "says": "faces the same delay as",
+          "says": "shares the planning impasse with",
           "kind": "organisation",
           "name": "Profand"
         }
@@ -606,19 +617,19 @@
       "sectorId": "chips",
       "company": "Toray",
       "urgency": "watch",
-      "what": "Sets up a chip materials venture in Taiwan",
-      "move": "Ask who will supply it",
+      "what": "Sets up a chip materials joint venture in Taiwan",
+      "move": "Ask where it will produce",
       "source": "digitimes.com",
       "url": "https://www.digitimes.com/news/a20261222PD210/materials-taiwan-joint-venture-aemc-manufacturing.html",
       "seenAt": "2026-12-22T04:45:00Z",
       "links": [
         {
-          "says": "sets up a venture with",
+          "says": "sets up a joint venture with",
           "kind": "organisation",
           "name": "Advanced Echem"
         },
         {
-          "says": "will make chip materials in",
+          "says": "sets up a joint venture in",
           "kind": "place",
           "name": "Taiwan"
         }
@@ -629,8 +640,8 @@
       "sectorId": "ports",
       "company": "DESAN Shipyard",
       "urgency": "watch",
-      "what": "Joins East Coast Repair to pursue a US frigate programme",
-      "move": "Follow the bid",
+      "what": "Joins East Coast Repair to pursue a US Navy frigate programme",
+      "move": "Ask which partners are still missing",
       "source": "standard-freeholder.com",
       "url": "https://www.standard-freeholder.com/press-releases/newsfile/desan-shipyard-and-east-coast-repair-sign-mou-to-pursue-u-s-navy-frigate-program/",
       "seenAt": "2026-12-21T18:45:00Z",
@@ -648,80 +659,20 @@
       ]
     },
     {
-      "id": "https://www.biospectrumindia.com/news/86/29055/aurobindo-pharma-acquires-70-stake-in-us-based-supplements-firm-for-115-5-m.html",
-      "sectorId": "pharma",
-      "company": "Aurobindo Pharma",
-      "urgency": "watch",
-      "what": "Buys 70% of a US supplements firm",
-      "move": "Ask about its next target",
-      "source": "biospectrumindia.com",
-      "url": "https://www.biospectrumindia.com/news/86/29055/aurobindo-pharma-acquires-70-stake-in-us-based-supplements-firm-for-115-5-m.html",
-      "seenAt": "2026-12-19T14:45:00Z",
-      "links": [
-        {
-          "says": "buys a supplements firm in",
-          "kind": "place",
-          "name": "US"
-        }
-      ]
-    },
-    {
-      "id": "https://cleantechnica.com/2026/12/18/hyundai-motor-group-signs-investment-agreements-for-saemangeum-ai-data-center-solar-power-projects/",
-      "sectorId": "ai",
-      "company": "Hyundai Motor Group",
-      "urgency": "watch",
-      "what": "Signs agreements for an AI data centre and solar power",
-      "move": "Note the supplier list",
-      "source": "cleantechnica.com",
-      "url": "https://cleantechnica.com/2026/12/18/hyundai-motor-group-signs-investment-agreements-for-saemangeum-ai-data-center-solar-power-projects/",
-      "seenAt": "2026-12-19T03:30:00Z",
-      "links": [
-        {
-          "says": "will build a data centre in",
-          "kind": "place",
-          "name": "Saemangeum",
-          "country": "South Korea"
-        }
-      ]
-    },
-    {
-      "id": "https://asia.nikkei.com/business/business-deals/japan-s-renesas-to-buy-us-chip-software-developer-aras-in-2.25bn-deal",
-      "sectorId": "chips",
-      "company": "Renesas",
-      "urgency": "watch",
-      "what": "Buys US software developer Aras for $2.25 billion",
-      "move": "Watch for units it may sell",
-      "source": "nikkei.com",
-      "url": "https://asia.nikkei.com/business/business-deals/japan-s-renesas-to-buy-us-chip-software-developer-aras-in-2.25bn-deal",
-      "seenAt": "2026-12-18T20:15:00Z",
-      "links": [
-        {
-          "says": "buys",
-          "kind": "organisation",
-          "name": "Aras"
-        },
-        {
-          "says": "is based in",
-          "kind": "place",
-          "name": "Japan"
-        }
-      ]
-    },
-    {
-      "id": "https://www.rediff.com/business/report/belrise-industries-to-acquire-spanish-aerospace-firm-ae-group/20261218.htm",
+      "id": "https://www.naftemporiki.gr/english/2205902/safran-electronics-defense-theon-joint-venture-to-develop-electro-optical-gimbals-for-all-platforms/",
       "sectorId": "defence",
-      "company": "Belrise Industries",
+      "company": "Safran Electronics & Defense",
       "urgency": "watch",
-      "what": "Buys Spanish aerospace firm AE Group",
-      "move": "Ask about its next purchase",
-      "source": "rediff.com",
-      "url": "https://www.rediff.com/business/report/belrise-industries-to-acquire-spanish-aerospace-firm-ae-group/20261218.htm",
-      "seenAt": "2026-12-18T17:30:00Z",
+      "what": "Forms a joint venture to develop electro-optical gimbals",
+      "move": "Ask where the venture will build",
+      "source": "naftemporiki.gr",
+      "url": "https://www.naftemporiki.gr/english/2205902/safran-electronics-defense-theon-joint-venture-to-develop-electro-optical-gimbals-for-all-platforms/",
+      "seenAt": "2026-12-21T06:00:00Z",
       "links": [
         {
-          "says": "buys",
+          "says": "forms a joint venture with",
           "kind": "organisation",
-          "name": "AE Group"
+          "name": "THEON"
         }
       ]
     }
